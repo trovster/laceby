@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   </head>
   <body>
-    <header id="topbar" class="topbar" hidden>
+    <header id="topbar" class="topbar" hidden inert>
       <h1 class="wordmark">Laceby</h1>
       <nav class="topnav" aria-label="About Laceby">
         <a id="mulberriesBtn" href="https://mulberries.trovster.com" class="button" target="_blank" rel="noopener noreferrer" aria-label="The Mulberries (opens in a new tab)"><span>The Mulberries</span><svg data-icon="arrow-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></a>
@@ -24,9 +24,9 @@
         <div id="viewer" aria-label="Interactive 3D village sign"></div>
         <p id="viewer-status" class="status" role="status">Loading sign…</p>
       </div>
-      <button id="enter" class="button enter" type="button" aria-controls="map-view"><span>Enter</span><svg data-icon="arrow-right" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
+      <button id="introPhotoBtn" class="button intro-photo" type="button" aria-haspopup="dialog" aria-controls="photo"><svg data-icon="photo" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Photo</span></button>
     </section>
-    <main id="map-view" class="workspace" aria-label="Map of Laceby" tabindex="-1" hidden>
+    <main id="map-view" class="workspace" aria-label="Map of Laceby" tabindex="-1" hidden inert>
       <div id="map" aria-label="Interactive map of Laceby, Lincolnshire"></div>
       <p id="map-status" class="status map-status" role="status" hidden></p>
     </main>

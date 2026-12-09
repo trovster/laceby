@@ -2,7 +2,9 @@
 
 An interactive map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using Three.js for the object viewer and Leaflet with OpenStreetMap tiles for the map. It follows the setup of the neighbouring `photogrammetry` project and is prepared for GitHub Pages at <https://laceby.trovster.com/>.
 
-The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. The header is hidden on this view. **Enter** at the bottom right opens an edge-to-edge map and reveals the compact header. **3D** reopens the interactive model, **Photo** shows the original photograph, and **Notes** explains the project. The Mulberries link opens in a new tab. There is no footer. The map is a temporary Leaflet implementation, ready to be replaced by a Three.js street scene.
+The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. **Photo** opens the original photograph in a popover; this button is centred on mobile. There is no header or footer on the opening view.
+
+The map and internal views are temporarily disabled. Their markup, styling and implementation are retained: `INTERNAL_PAGES_ENABLED` in `src/main.ts` is `false`, the header and map are hidden and inert, and the Enter control has been removed. To restore access later, enable that flag and add a map entry control with `id="enter"`. The retained map uses Leaflet and can be replaced with a Three.js street scene.
 
 ## Local development
 
@@ -52,7 +54,7 @@ The original photograph is `sign.jpg`. Its published copy, `public/images/sign.w
 cwebp -q 82 -m 6 -metadata none sign.jpg -o public/images/sign.webp
 ```
 
-The loader includes Meshopt decoding. The sign is framed to fit the viewport, auto-rotates unless reduced motion is requested, and supports orbiting, zooming and panning. The opening view and Sign dialog share one loaded model and renderer. Animation pauses on the map and when the page is hidden, then resumes when Sign opens. The map loads on demand, and Enter remains available if WebGL or model loading fails.
+The loader includes Meshopt decoding. The sign is framed to fit the viewport, auto-rotates unless reduced motion is requested, and supports orbiting, zooming and panning. Animation pauses while the photo popover is open or the page is hidden. Photo remains available if WebGL or model loading fails. The retained 3D dialog can reuse the same model and renderer when internal views are enabled again.
 
 `src/viewer.ts` owns the sign renderer, `src/map.ts` owns the temporary map, and `src/main.ts` handles entry and Notes. Published assets must be listed in `tools/public-assets.json`.
 

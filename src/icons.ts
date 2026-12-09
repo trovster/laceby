@@ -1,4 +1,3 @@
-import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
 import ArrowUpRight01Icon from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
 import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
 import Cancel01Icon from '@hugeicons/core-free-icons/Cancel01Icon';
@@ -6,7 +5,6 @@ import Image01Icon from '@hugeicons/core-free-icons/Image01Icon';
 import ThreeDViewIcon from '@hugeicons/core-free-icons/ThreeDViewIcon';
 
 const icons = {
-  'arrow-right': ArrowRight02Icon,
   'arrow-up-right': ArrowUpRight01Icon,
   book: BookOpen01Icon,
   close: Cancel01Icon,

@@ -24,7 +24,7 @@ svg { display: block; width: 17px; height: 17px; flex: none; }
 .topnav { display: flex; gap: 8px; }
 .wordmark { margin: 0; font: 700 28px/.95 var(--serif); letter-spacing: -1.8px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 7px; background: var(--panel); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none; }
-#mulberriesBtn, .enter { gap: 3px; }
+#mulberriesBtn { gap: 3px; }
 .button:hover, .close:hover { background: var(--hover); }
 .button:active { transform: translateY(1px); }
 .intro, .workspace { grid-row: 2; grid-column: 1; position: relative; min-height: 0; min-width: 0; overflow: hidden; }
@@ -32,7 +32,7 @@ svg { display: block; width: 17px; height: 17px; flex: none; }
 .intro > .sign-stage { position: absolute; inset: 0; }
 #viewer, #map { position: absolute; inset: 0; }
 #viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.enter { position: absolute; right: 40px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 1; }
+.intro-photo { position: absolute; right: 40px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 1; }
 .status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: min(400px, calc(100% - 40px)); margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
 .map-status { z-index: 1000; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 7px; }
 .leaflet-container { background: var(--paper); font-family: var(--sans); }
@@ -57,5 +57,5 @@ dialog::backdrop { background: #1f2a3340; backdrop-filter: blur(6px); }
   .topbar { flex-direction: column; padding-inline: 10px; gap: 10px; }
   .wordmark { width: 100%; text-align: center; }
   .topnav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .enter { left: 0; right: 0; width: max-content; margin-inline: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
+  .intro-photo { left: 0; right: 0; width: max-content; margin-inline: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
 }

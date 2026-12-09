@@ -4,6 +4,9 @@ import type { SignViewer } from './viewer.ts';
 
 mountIcons();
 
+// Keep the map and internal views available in source, but disable their entry points for now.
+const INTERNAL_PAGES_ENABLED = false;
+
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const intro = element('intro');
 const header = element('topbar');
@@ -34,13 +37,15 @@ async function showSign() {
   }
 }
 
-element('enter').addEventListener('click', async () => {
-  if (entering) return;
+async function enterMap() {
+  if (!INTERNAL_PAGES_ENABLED || entering) return;
   entering = true;
   try {
     const { setupMap } = await import('./map.ts');
     header.hidden = false;
+    header.inert = false;
     mapView.hidden = false;
+    mapView.inert = false;
     setupMap(element('map'));
     intro.hidden = true;
     updateViewer();
@@ -48,26 +53,36 @@ element('enter').addEventListener('click', async () => {
   } catch (error) {
     console.error('Unable to open the map:', error);
     header.hidden = true;
+    header.inert = true;
     mapView.hidden = true;
+    mapView.inert = true;
     status.hidden = false;
     status.textContent = 'The map could not be loaded. Please try Enter again.';
     entering = false;
   }
-});
+}
 
-element('notesBtn').addEventListener('click', () => {
-  notes.showModal();
-  updateViewer();
-});
-element('signBtn').addEventListener('click', () => {
-  sign.append(element('sign-stage'));
-  sign.showModal();
-  updateViewer();
-});
-element('photoBtn').addEventListener('click', () => {
+function openPhoto() {
   photo.showModal();
   updateViewer();
-});
+}
+
+element('introPhotoBtn').addEventListener('click', openPhoto);
+
+if (INTERNAL_PAGES_ENABLED) {
+  // Restore a map entry control with id="enter" when enabling these views again.
+  document.getElementById('enter')?.addEventListener('click', enterMap);
+  element('notesBtn').addEventListener('click', () => {
+    notes.showModal();
+    updateViewer();
+  });
+  element('signBtn').addEventListener('click', () => {
+    sign.append(element('sign-stage'));
+    sign.showModal();
+    updateViewer();
+  });
+  element('photoBtn').addEventListener('click', openPhoto);
+}
 element('closeNotes').addEventListener('click', () => notes.close());
 element('closeSign').addEventListener('click', () => sign.close());
 element('closePhoto').addEventListener('click', () => photo.close());
