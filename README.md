@@ -1,0 +1,76 @@
+# Laceby
+
+An interactive map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using Three.js for the object viewer and Leaflet with OpenStreetMap tiles for the map. It follows the setup of the neighbouring `photogrammetry` project and is prepared for GitHub Pages at <https://laceby.trovster.com/>.
+
+The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. The header is hidden on this view. **Enter** at the bottom right opens an edge-to-edge map and reveals the compact header with **Sign** and **Notes** buttons. Sign reopens the interactive model in a dialog. There is no footer. The map is a temporary Leaflet implementation, ready to be replaced by a Three.js street scene.
+
+## Local development
+
+Requires Node.js 24 or newer (`.nvmrc` pins 24).
+
+```sh
+npm ci
+```
+
+With Flock, open <https://laceby.trovster.test/>. Flock manages Vite and its port automatically. This checkout is linked and secured. To set up another checkout:
+
+```sh
+flock link --domain laceby.trovster.test
+flock type node
+flock secure
+cp .env.example .env.local
+```
+
+`.env.local` is ignored and controls the allowed host and secure hot-reload socket through Flock. These settings are read only by the development server and cannot change the production build. Do not run another Vite process when using Flock.
+
+Without Flock, leave `.env.local` absent (or clear its `HMR_*` entries), run `npm run dev` and open <http://127.0.0.1:5194/>. Use `npm run preview` to inspect a production build at <http://127.0.0.1:5195/>.
+
+## Checks
+
+```sh
+npm run check
+npm test
+npm run build
+npm run audit -- --dist
+```
+
+The build audits public assets, checks TypeScript and writes `dist/`. CI also tests that the deployment audit rejects unreviewed files, private environment files, image metadata and incorrect domains. Only `dist/` is uploaded by the Pages workflow.
+
+## Sign model
+
+The original `sign.glb` in the repository root can be committed alongside the optimised model. It is blocked by the dev server and excluded from the production build. The published model is `public/models/sign.glb`, compressed from **20.82 MB to 4.21 MB** (79.8% smaller) with glTF Transform and Meshopt. All **689,144 triangles** and the byte-identical JPEG texture are retained. Geometry is quantised; there is no mesh simplification or texture resizing.
+
+To regenerate the published model after replacing the original:
+
+```sh
+npm run optimise:sign
+```
+
+The loader includes Meshopt decoding. The sign is framed to fit the viewport, auto-rotates unless reduced motion is requested, and supports orbiting, zooming and panning. The opening view and Sign dialog share one loaded model and renderer. Animation pauses on the map and when the page is hidden, then resumes when Sign opens. The map loads on demand, and Enter remains available if WebGL or model loading fails.
+
+`src/viewer.ts` owns the sign renderer, `src/map.ts` owns the temporary map, and `src/main.ts` handles entry and Notes. Published assets must be listed in `tools/public-assets.json`.
+
+Keep original photos, raw meshes and processing projects in the ignored `artifacts/` and `data/` directories. Screenshots go in `shots/`. Publish only reviewed assets without EXIF metadata; the Vite server also denies access to private directories and environment files.
+
+## Production domain and deployment
+
+The production domain is **laceby.trovster.com**. Root `CNAME`, `public/CNAME`, package metadata and the canonical URL all use it. Vite copies `public/CNAME` into `dist/CNAME`. The site uses `/` as its base for the custom domain.
+
+The remote is [trovster/laceby](https://github.com/trovster/laceby). Pushes to `main` trigger the **Deploy Laceby** workflow. To configure hosting for the repository:
+
+1. Use `https://github.com/trovster/laceby.git` as the remote and push `main`.
+2. In repository Settings → Pages, choose **GitHub Actions** as the source and set **laceby.trovster.com** as the custom domain.
+3. In DNS, add a **CNAME** record named **laceby** pointing to **trovster.github.io**.
+4. Enable **Enforce HTTPS** once GitHub has issued the certificate.
+5. Run **Deploy Laceby** from Actions if the first push happened before Pages was enabled.
+
+The CNAME files alone do not configure the custom domain for an Actions deployment; the Pages setting is also required. See [GitHub's custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). `check.yml` validates pull requests and pushes; `pages.yml` builds and deploys `main` or a manual dispatch.
+
+## Sources and licences
+
+- [Three.js](https://threejs.org/) — MIT; the viewer uses OrbitControls and GLTFLoader.
+- [Leaflet](https://leafletjs.com/) — BSD-2-Clause.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with attribution displayed on the map. Tiles use the standard HTTPS service and normal browser caching; follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and choose another provider if traffic outgrows the community service. Change the tile layer in `src/map.ts` to switch providers.
+- The village centre, `53.541148, -0.169076`, comes from the [Gazetteer of British Place Names](https://gazetteer.org.uk/place/Laceby%2C_Lincolnshire_25200).
+
+A personal, non-commercial project. Project code and future models are unlicensed unless stated otherwise.

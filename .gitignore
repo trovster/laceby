@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+
+# Local tooling and private source captures. Publish optimised assets in public/.
+/.agents/
+/.claude/
+/.codex/
+/.aws/
+artifacts/
+data/
+shots/
+

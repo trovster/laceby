@@ -1,0 +1,10 @@
+{
+  "description": "Intentional runtime assets only. Add optimised models here when publishing them; keep source captures in artifacts/ or data/.",
+  "files": [
+    "public/.nojekyll",
+    "public/CNAME",
+    "public/favicon.svg",
+    "public/models/sign.glb",
+    "public/robots.txt"
+  ]
+}
