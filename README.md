@@ -58,6 +58,18 @@ The loader includes Meshopt decoding. The sign is framed to fit the viewport, au
 
 `src/viewer.ts` owns the sign renderer, `src/map.ts` owns the temporary map, and `src/main.ts` handles entry and Notes. Published assets must be listed in `tools/public-assets.json`.
 
+## Social previews and icons
+
+`public/og-image.png` is a 1200 × 630 social preview rendered directly from the original `sign.glb`, with the muted site palette and Laceby title. Open Graph and large Twitter/X cards reference its absolute production URL and include image dimensions and alt text.
+
+Browser icons use a front view of the same mesh: PNGs at 16, 32 and 48 pixels, a multi-size `favicon.ico`, 192 and 512 pixel icons, and an opaque 180 × 180 `apple-touch-icon.png`. Regenerate the complete set with:
+
+```sh
+npm run branding
+```
+
+The generator uses the model's actual geometry, normals and embedded texture, with fixed orthographic views and studio lighting. It runs locally without a browser or GPU. Generated images are committed and need no regeneration during deployment.
+
 Keep original photos, raw meshes and processing projects in the ignored `artifacts/` and `data/` directories. Screenshots go in `shots/`. Publish only reviewed assets without EXIF metadata; the Vite server also denies access to private directories and environment files.
 
 ## Production domain and deployment

@@ -3,9 +3,16 @@
   "files": [
     "public/.nojekyll",
     "public/CNAME",
-    "public/favicon.svg",
+    "public/apple-touch-icon.png",
+    "public/favicon.ico",
+    "public/favicon-16.png",
+    "public/favicon-32.png",
+    "public/favicon-48.png",
+    "public/icon-192.png",
+    "public/icon-512.png",
     "public/images/sign.webp",
     "public/models/sign.glb",
+    "public/og-image.png",
     "public/robots.txt"
   ]
 }
