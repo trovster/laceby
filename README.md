@@ -2,7 +2,7 @@
 
 An interactive map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using Three.js for the object viewer and Leaflet with OpenStreetMap tiles for the map. It follows the setup of the neighbouring `photogrammetry` project and is prepared for GitHub Pages at <https://laceby.trovster.com/>.
 
-The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. The header is hidden on this view. **Enter** at the bottom right opens an edge-to-edge map and reveals the compact header with **Sign** and **Notes** buttons. Sign reopens the interactive model in a dialog. There is no footer. The map is a temporary Leaflet implementation, ready to be replaced by a Three.js street scene.
+The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. The header is hidden on this view. **Enter** at the bottom right opens an edge-to-edge map and reveals the compact header. **3D** reopens the interactive model, **Photo** shows the original photograph, and **Notes** explains the project. The Mulberries link opens in a new tab. There is no footer. The map is a temporary Leaflet implementation, ready to be replaced by a Three.js street scene.
 
 ## Local development
 
@@ -46,6 +46,12 @@ To regenerate the published model after replacing the original:
 npm run optimise:sign
 ```
 
+The original photograph is `sign.jpg`. Its published copy, `public/images/sign.webp`, keeps the full 1200 × 1600 resolution with metadata removed. To regenerate it with `cwebp`:
+
+```sh
+cwebp -q 82 -m 6 -metadata none sign.jpg -o public/images/sign.webp
+```
+
 The loader includes Meshopt decoding. The sign is framed to fit the viewport, auto-rotates unless reduced motion is requested, and supports orbiting, zooming and panning. The opening view and Sign dialog share one loaded model and renderer. Animation pauses on the map and when the page is hidden, then resumes when Sign opens. The map loads on demand, and Enter remains available if WebGL or model loading fails.
 
 `src/viewer.ts` owns the sign renderer, `src/map.ts` owns the temporary map, and `src/main.ts` handles entry and Notes. Published assets must be listed in `tools/public-assets.json`.
@@ -69,6 +75,7 @@ The CNAME files alone do not configure the custom domain for an Actions deployme
 ## Sources and licences
 
 - [Three.js](https://threejs.org/) — MIT; the viewer uses OrbitControls and GLTFLoader.
+- [Hugeicons](https://hugeicons.com/) — MIT; interface icons use the official free Stroke Rounded package, with a 3D view icon for the model.
 - [Leaflet](https://leafletjs.com/) — BSD-2-Clause.
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with attribution displayed on the map. Tiles use the standard HTTPS service and normal browser caching; follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and choose another provider if traffic outgrows the community service. Change the tile layer in `src/map.ts` to switch providers.
 - The village centre, `53.541148, -0.169076`, comes from the [Gazetteer of British Place Names](https://gazetteer.org.uk/place/Laceby%2C_Lincolnshire_25200).

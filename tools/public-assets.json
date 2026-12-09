@@ -4,6 +4,7 @@
     "public/.nojekyll",
     "public/CNAME",
     "public/favicon.svg",
+    "public/images/sign.webp",
     "public/models/sign.glb",
     "public/robots.txt"
   ]

@@ -27,6 +27,7 @@
     "optimise:sign": "node tools/optimise-sign.mjs"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "4.4.0",
     "leaflet": "1.9.4",
     "three": "0.187.0"
   },

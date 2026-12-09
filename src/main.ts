@@ -1,5 +1,8 @@
 import './style.css';
+import { mountIcons } from './icons.ts';
 import type { SignViewer } from './viewer.ts';
+
+mountIcons();
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const intro = element('intro');
@@ -8,11 +11,12 @@ const mapView = element('map-view');
 const status = element('viewer-status');
 const notes = element<HTMLDialogElement>('notes');
 const sign = element<HTMLDialogElement>('sign');
+const photo = element<HTMLDialogElement>('photo');
 let viewer: SignViewer | undefined;
 let entering = false;
 
 function updateViewer() {
-  viewer?.setActive((!intro.hidden || sign.open) && !notes.open);
+  viewer?.setActive((!intro.hidden || sign.open) && !notes.open && !photo.open);
 }
 
 async function showSign() {
@@ -60,9 +64,14 @@ element('signBtn').addEventListener('click', () => {
   sign.showModal();
   updateViewer();
 });
+element('photoBtn').addEventListener('click', () => {
+  photo.showModal();
+  updateViewer();
+});
 element('closeNotes').addEventListener('click', () => notes.close());
 element('closeSign').addEventListener('click', () => sign.close());
-for (const dialog of [notes, sign]) {
+element('closePhoto').addEventListener('click', () => photo.close());
+for (const dialog of [notes, sign, photo]) {
   dialog.addEventListener('close', updateViewer);
   dialog.addEventListener('click', (event) => {
     const bounds = dialog.getBoundingClientRect();
