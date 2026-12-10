@@ -23,7 +23,7 @@ export default defineConfig(({ command, mode }) => {
       fs: {
         strict: true,
         allow: ['.'],
-        deny: ['**/.env', '**/.env.*', '**/*.{crt,pem,key}', `${root}/sign.glb`, `${root}/sign.jpg`, ...privateDirs.map((dir) => `${root}/${dir}/**`)],
+        deny: ['**/.env', '**/.env.*', '**/*.{crt,pem,key}', `${root}/sign.glb`, `${root}/crest.glb`, `${root}/sign.jpg`, ...privateDirs.map((dir) => `${root}/${dir}/**`)],
       },
       watch: { ignored: privateDirs.map((dir) => `**/${dir}/**`) },
     },

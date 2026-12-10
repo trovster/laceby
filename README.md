@@ -2,9 +2,9 @@
 
 An interactive map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using Three.js for the object viewer and Leaflet with OpenStreetMap tiles for the map. It follows the setup of the neighbouring `photogrammetry` project and is prepared for GitHub Pages at <https://laceby.trovster.com/>.
 
-The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. **Photo** opens the original photograph in a popover; this button is centred on mobile. There is no header or footer on the opening view.
+The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. **Enter** opens the map template; this button is centred on mobile. There is no header or footer on the opening view.
 
-The map and internal views are temporarily disabled. Their markup, styling and implementation are retained: `INTERNAL_PAGES_ENABLED` in `src/main.ts` is `false`, the header and map are hidden and inert, and the Enter control has been removed. To restore access later, enable that flag and add a map entry control with `id="enter"`. The retained map uses Leaflet and can be replaced with a Three.js street scene.
+The map uses Leaflet and OpenStreetMap tiles, centred on Laceby. Its navigation includes **Sign** for the village sign, **Crest** for the shield, **Photo** for the original sign photograph and **Notes** for controls and credits. The map is a starting template for exploring the town and can be replaced with a Three.js street scene.
 
 ## Local development
 
@@ -38,7 +38,7 @@ npm run audit -- --dist
 
 The build audits public assets, checks TypeScript and writes `dist/`. CI also tests that the deployment audit rejects unreviewed files, private environment files, image metadata and incorrect domains. Only `dist/` is uploaded by the Pages workflow.
 
-## Sign model
+## 3D models
 
 The original `sign.glb` in the repository root can be committed alongside the optimised model. It is blocked by the dev server and excluded from the production build. The published model is `public/models/sign.glb`, compressed from **20.82 MB to 4.21 MB** (79.8% smaller) with glTF Transform and Meshopt. All **689,144 triangles** and the byte-identical JPEG texture are retained. Geometry is quantised; there is no mesh simplification or texture resizing.
 
@@ -54,9 +54,15 @@ The original photograph is `sign.jpg`. Its published copy, `public/images/sign.w
 cwebp -q 82 -m 6 -metadata none sign.jpg -o public/images/sign.webp
 ```
 
-The loader includes Meshopt decoding. The sign is framed to fit the viewport, auto-rotates unless reduced motion is requested, and supports orbiting, zooming and panning. Animation pauses while the photo popover is open or the page is hidden. Photo remains available if WebGL or model loading fails. The retained 3D dialog can reuse the same model and renderer when internal views are enabled again.
+The original `crest.glb` is also kept in the repository root, blocked by the dev server and excluded from the build. Its published copy, `public/models/crest.glb`, is compressed from **2.24 MB to 0.29 MB** (86.8% smaller), retaining all **87,244 triangles** and the original materials. Regenerate it with:
 
-`src/viewer.ts` owns the sign renderer, `src/map.ts` owns the temporary map, and `src/main.ts` handles entry and Notes. Published assets must be listed in `tools/public-assets.json`.
+```sh
+npm run optimise:crest
+```
+
+The shared loader includes Meshopt decoding. Both models are framed to fit the viewport, auto-rotate unless reduced motion is requested, and support orbiting, zooming and panning. The sign dialog reuses the opening view's renderer. The crest loads only when its popover is first opened and is reused on subsequent visits. Animation pauses while a model is hidden or the page is hidden. Map entry and Photo remain available if WebGL or model loading fails.
+
+`src/viewer.ts` owns the shared model renderer, `src/map.ts` owns the map template, and `src/main.ts` handles entry and popovers. Published assets must be listed in `tools/public-assets.json`.
 
 ## Social previews and icons
 

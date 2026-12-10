@@ -24,7 +24,8 @@
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "audit": "node tools/audit-public.mjs",
-    "optimise:sign": "node tools/optimise-sign.mjs",
+    "optimise:sign": "node tools/optimise-model.mjs sign",
+    "optimise:crest": "node tools/optimise-model.mjs crest",
     "branding": "node tools/render-branding.mjs"
   },
   "dependencies": {
