@@ -6,6 +6,7 @@ export const NORTH_YAW = 270;
 export const PITCH = 35.264389682754654;
 export const TILE_SIZE = 384;
 export const TILE_BLEED = 2;
+export const MIN_SCALE = .36; // 15% of the 2.4 px/m centre view.
 export const MAX_SCALE = 4.8; // 200% of the 2.4 px/m home view.
 export const tilePixels = (tile: Tile): number => (tile.size + TILE_BLEED * 2) ** 2;
 export const RESOLUTIONS = [.1, .15, .22, .3, .45, .7, 1.05, 1.6, 2.4, 3.6, MAX_SCALE];

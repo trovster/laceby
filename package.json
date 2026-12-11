@@ -27,6 +27,7 @@
     "optimise:sign": "node tools/optimise-model.mjs sign",
     "optimise:crest": "node tools/optimise-model.mjs crest",
     "render:map": "node tools/render-map.mjs",
+    "render:labels": "node tools/render-place-labels.mjs",
     "branding": "node tools/render-branding.mjs"
   },
   "dependencies": {

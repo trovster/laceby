@@ -1,7 +1,8 @@
 import './map.css';
-import { boundsOf, intersects, levelFor, MAX_SCALE, mergeChunks, NORTH_YAW, project, RESOLUTIONS, TILE_BLEED, TILE_SIZE, tilePixels, tilesForView, unproject } from './tiles.ts';
+import { boundsOf, intersects, levelFor, MAX_SCALE, MIN_SCALE, mergeChunks, NORTH_YAW, project, TILE_BLEED, TILE_SIZE, tilePixels, tilesForView, unproject } from './tiles.ts';
 import type { Manifest, Point, SceneChunk, Tile, TileResult } from './types.ts';
 import { controls } from './controls.ts';
+import { setupPlaceLabels } from './place-labels.ts';
 
 export interface VillageMap { setActive(value: boolean): void; dispose(): void }
 interface CachedTile { tile: Tile; canvas: HTMLCanvasElement; used: number }
@@ -25,12 +26,15 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   const panelToggle = element.querySelector<HTMLButtonElement>('.pocket-panel-toggle')!;
   const panelBody = element.querySelector<HTMLElement>('#pocket-panel-body')!;
   const compass = element.querySelector<HTMLElement>('.pocket-compass')!;
-  const phone = matchMedia('(max-width:700px)').matches;
+  const footer = element.querySelector<HTMLElement>('.pocket-bottom')!;
+  const distanceMarker = element.querySelector<HTMLElement>('.pocket-distance')!;
+  const phone = matchMedia('(max-width:760px)').matches;
   const showLabels = { roads: true, places: true };
-  if (matchMedia('(pointer:coarse)').matches) element.querySelector<HTMLElement>('.pocket-hint')!.textContent = 'Drag to move · Pinch to zoom';
+  if (matchMedia('(pointer:coarse)').matches) element.querySelector<HTMLElement>('.pocket-hint span')!.textContent = 'Drag to move · Pinch to zoom';
   const square = manifest.landmarks.find(l => l.id === 'square')!;
   let center: Point = [...square.at];
-  let scale = 2.4, season = 'summer', width = 1, height = 1;
+  const initialRect = element.getBoundingClientRect();
+  let scale = 2.4, season = 'summer', width = initialRect.width, height = initialRect.height;
   const yaw = NORTH_YAW;
   let fallbackView = '';
   let active = true, disposed = false, frame = 0, sequence = 0, failures = 0;
@@ -48,14 +52,7 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   panelToggle.addEventListener('click', () => togglePanel(Boolean(panelBody.hidden)), { signal });
   togglePanel(!phone);
 
-  const landmarkLabels = manifest.landmarks.map(landmark => {
-    const button = document.createElement('button');
-    button.type = 'button'; button.className = 'pocket-label'; button.textContent = landmark.name;
-    if (landmark.group === 'estate') button.classList.add('estate');
-    button.setAttribute('aria-label', `Explore ${landmark.name}`);
-    button.addEventListener('click', () => focus(landmark.id), { signal });
-    labels.append(button); return { landmark, button };
-  });
+  const placeLabels = setupPlaceLabels(labels, manifest.landmarks, signal, redraw);
   const streetLabels = manifest.streets.map(street => {
     const label = document.createElement('span');
     label.className = 'pocket-street'; label.textContent = street.name; label.setAttribute('aria-hidden', 'true');
@@ -81,7 +78,7 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   estates.add(new Option('Estates', ''));
   for (const landmark of manifest.landmarks.filter(l => l.group === 'estate')) estates.add(new Option(landmark.short, landmark.id));
   estates.addEventListener('change', () => { if (estates.value) focus(estates.value); }, { signal });
-  places.append(estates);
+  const estateWrap = document.createElement('span'); estateWrap.className = 'pocket-estates-wrap'; estateWrap.append(estates); places.append(estateWrap);
   function clampCenter() {
     const b = manifest.bounds, margin = 100;
     center = [Math.max(b[0] - margin, Math.min(b[2] + margin, center[0])), Math.max(b[1] - margin, Math.min(b[3] + margin, center[1]))];
@@ -89,9 +86,10 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   function redraw() { if (!disposed && !frame) frame = requestAnimationFrame(update); }
   function focus(id: string) {
     const place = manifest.landmarks.find(l => l.id === id); if (!place) return;
+    placeLabels.close();
     center = [...place.at]; scale = Math.min(MAX_SCALE, place.zoom); selected = id; redraw();
   }
-  function home() { center = [...square.at]; scale = 2.4; selected = ''; redraw(); }
+  function home() { placeLabels.close(); center = [...square.at]; scale = 2.4; selected = 'home'; redraw(); }
   function setSeason(id: string) {
     if (!['spring', 'summer', 'autumn', 'winter'].includes(id)) return;
     season = id; failures = 0; status.hidden = true;
@@ -99,18 +97,22 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
     redraw();
   }
   function overview() {
+    placeLabels.close();
     const b = manifest.bounds;
     const projected = boundsOf([[b[0], b[1]], [b[0], b[3]], [b[2], b[1]], [b[2], b[3]]].map(p => project(p as Point, 0, yaw)));
-    center = unproject([(projected[0] + projected[2]) / 2, (projected[1] + projected[3]) / 2], yaw);
-    scale = Math.max(RESOLUTIONS[0], Math.min(MAX_SCALE, (width - 60) / (projected[2] - projected[0]), (height - 120) / (projected[3] - projected[1])));
-    selected = ''; redraw();
+    const top = 30, bottom = height - (footer.getBoundingClientRect().top - element.getBoundingClientRect().top) + 24;
+    scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, (width - 60) / (projected[2] - projected[0]), (height - top - bottom) / (projected[3] - projected[1])));
+    center = unproject([(projected[0] + projected[2]) / 2, (projected[1] + projected[3]) / 2 + (bottom - top) / (2 * scale)], yaw);
+    selected = 'overview'; redraw();
   }
   function pan(dx: number, dy: number) {
+    placeLabels.close();
     const [u, v] = project(center, 0, yaw); center = unproject([u - dx / scale, v - dy / scale], yaw);
     clampCenter(); selected = ''; redraw();
   }
   function zoom(value: number, x = width / 2, y = height / 2) {
-    const next = Math.max(RESOLUTIONS[0], Math.min(MAX_SCALE, value));
+    placeLabels.close();
+    const next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, value));
     const [u, v] = project(center, 0, yaw), dx = x - width / 2, dy = y - height / 2;
     const anchor = unproject([u + dx / scale, v + dy / scale], yaw);
     const [au, av] = project(anchor, 0, yaw);
@@ -152,21 +154,12 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
         if (!complete && group(t) === fallbackView && intersects(box, [0, 0, width, height])) attach(item); else item.canvas.remove();
       }
     }
-    const labelBounds: [number, number, number, number][] = [];
     const rect = element.getBoundingClientRect();
-    const occluders = [panel, compass, places, element.querySelector<HTMLElement>('.pocket-tools')!, element.querySelector<HTMLElement>('.pocket-bottom')!].map(el => {
+    const occluders = [panel, compass, places, element.querySelector<HTMLElement>('.pocket-tools')!, distanceMarker, footer].map(el => {
       const r = el.getBoundingClientRect(); return [r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top] as [number, number, number, number];
     });
-    const orderedLabels = landmarkLabels.slice().sort((a, b) => Number(b.landmark.id === selected) - Number(a.landmark.id === selected));
-    for (const { landmark, button } of orderedLabels) {
-      const [x, y] = screen(landmark.at, landmark.height);
-      button.style.left = `${x}px`; button.style.top = `${y - 10}px`;
-      const half = Math.min(180, landmark.name.length * (width < 600 ? 5.3 : 5.8) + 18) / 2;
-      const box: [number, number, number, number] = [x - half - 4, y - 44, x + half + 4, y - 2];
-      button.hidden = !showLabels.places || x < half + 8 || y < 38 || x > width - half - 8 || y > height - 58 ||
-        (landmark.id === 'library' && scale < 3.4) || labelBounds.concat(occluders).some(bounds => intersects(box, bounds));
-      if (!button.hidden) labelBounds.push(box);
-    }
+    const labelBounds = placeLabels.layout({ width, height, scale, bottomInset: height - occluders[occluders.length - 1][1] + 12, visible: showLabels.places, selected, occluders,
+      anchor(landmark) { const [x, y] = screen(landmark.at, landmark.height); return [x, y - 10]; } });
     const occupied: { name: string; at: Point }[] = [];
     for (const { street, label, halfWidth, halfHeight } of streetLabels) {
       const p = screen(street.at), box: [number, number, number, number] = [p[0] - halfWidth - 5, p[1] - halfHeight - 5, p[0] + halfWidth + 5, p[1] + halfHeight + 5];
@@ -176,11 +169,11 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
       label.hidden = !visible;
       if (visible) { occupied.push({ name: street.name, at: p }); labelBounds.push(box); label.style.left = `${p[0]}px`; label.style.top = `${p[1]}px`; }
     }
-    places.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === selected)));
+    places.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.place || b.dataset.action) === selected)));
     estates.value = manifest.landmarks.some(l => l.id === selected && l.group === 'estate') ? selected : '';
     estates.classList.toggle('selected', !!estates.value);
     element.querySelector<HTMLButtonElement>('[data-action="in"]')!.disabled = scale >= MAX_SCALE;
-    element.querySelector<HTMLButtonElement>('[data-action="out"]')!.disabled = scale <= RESOLUTIONS[0];
+    element.querySelector<HTMLButtonElement>('[data-action="out"]')!.disabled = scale <= MIN_SCALE;
     element.querySelector<HTMLOutputElement>('.pocket-zoom-value')!.value = `${Math.round(scale / 2.4 * 100)}%`;
     const metres = [10, 20, 50, 100, 200].find(m => m * Math.sqrt(1.5) * scale >= 45) || 200;
     element.querySelector<HTMLElement>('.pocket-scale')!.style.width = `${metres * Math.sqrt(1.5) * scale}px`;
@@ -274,7 +267,7 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   element.querySelectorAll<HTMLInputElement>('[data-label]').forEach(input => input.addEventListener('change', () => {
     showLabels[input.dataset.label as keyof typeof showLabels] = input.checked; redraw();
   }, { signal }));
-  const control = (target: EventTarget | null) => target instanceof Element && !!target.closest('button, a, select, input, .pocket-panel');
+  const control = (target: EventTarget | null) => target instanceof Element && !!target.closest('button, a, select, input, .pocket-panel, .pocket-label');
   element.addEventListener('wheel', event => {
     if (control(event.target)) return; event.preventDefault(); const r = element.getBoundingClientRect();
     const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1);
@@ -314,10 +307,10 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
       event.preventDefault(); if (event.key === 'Home') home(); else zoom(scale * (event.key === '-' || event.key === '_' ? 1 / 1.5 : 1.5));
     }
   }, { signal });
-  const observer = new ResizeObserver(() => { const r = element.getBoundingClientRect(); width = r.width; height = r.height; redraw(); });
+  const observer = new ResizeObserver(() => { const r = element.getBoundingClientRect(); width = r.width; height = r.height; if (selected === 'overview') overview(); else redraw(); });
   observer.observe(element); document.addEventListener('visibilitychange', redraw, { signal });
   const api: VillageMap = {
-    setActive(value) { active = value; if (active) redraw(); },
+    setActive(value) { active = value; if (!active) placeLabels.close(); if (active) redraw(); },
     dispose() {
       disposed = true; cancelAnimationFrame(frame); observer.disconnect(); events.abort(); controllers.forEach(c => c.abort());
       slots.forEach(s => { clearTimeout(s.timer); s.worker.terminate(); });
@@ -336,5 +329,5 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
         pending: needed.filter(t => !cache.has(t.key)).length, ...metrics, villageBuildings: manifest.counts.buildings }; },
     };
   }
-  redraw(); return api;
+  overview(); return api;
 }

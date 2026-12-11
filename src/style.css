@@ -29,7 +29,6 @@ svg { display: block; width: 17px; height: 17px; flex: none; }
 .model-open #notesBtn { visibility: hidden; }
 .wordmark { margin: 0; white-space: nowrap; font: 700 28px/.95 var(--serif); letter-spacing: -1.8px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid #c7cbbd; border-radius: 7px; background: var(--panel); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none; }
-#mulberriesBtn { gap: 3px; }
 .button:hover, .close:hover { background: var(--hover); }
 .button:active { transform: translateY(1px); }
 .workspace { grid-row: 2; grid-column: 1; position: relative; min-height: 0; min-width: 0; overflow: hidden; }
@@ -64,7 +63,7 @@ dialog::backdrop { background: #1f2a3340; backdrop-filter: blur(6px); }
   .sign-mark { width: 31px; height: 36px; }
   .button { font-size: 11px; padding: 6px 8px; }
   .button svg { width: 14px; height: 14px; }
-  #mulberriesBtn span, #signBtn span, #crestBtn span { display: none; }
+  #signBtn span, #crestBtn span { display: none; }
 }
 @media (max-width: 490px) { .wordmark { font-size: 21px; } .topnav { gap: 3px; } }
 @media (max-width: 380px) { .stamp-line { font-size: 7px; letter-spacing: .095em; } #notesBtn span { display: none; } }

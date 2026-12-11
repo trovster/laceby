@@ -23,13 +23,15 @@ export function controls(): string {
           <label class="pocket-check">${icon(placeIcon, '0 0 48 48')}<span>Place Names</span><input type="checkbox" data-label="places" checked></label>
         </section>
       </div>
-      </div>
     </aside>
-    <nav class="pocket-places" aria-label="Explore Laceby"><button type="button" data-action="home">Centre</button><button type="button" data-action="overview">Whole Village</button></nav>
+    <div class="pocket-bottom">
+      <p class="pocket-hint">${icon('<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-3 6-7 6-3 0-5-1-7-4l-3-4a1.7 1.7 0 0 1 2.5-2Z"/>')}<span>Drag to move · Scroll to zoom</span></p>
+      <nav class="pocket-places" aria-label="Explore Laceby"><button type="button" data-action="home">Centre</button><button type="button" data-action="overview">Whole Village</button></nav>
+    </div>
     <div class="pocket-tools" aria-label="Map view controls">
       <button type="button" data-action="out" aria-label="Zoom out">−</button><output class="pocket-zoom-value" aria-label="Zoom">100%</output><button type="button" data-action="in" aria-label="Zoom in">+</button>
     </div>
     ${COMPASS}
     <span class="pocket-progress" role="status" hidden>Drawing the neighbourhood…</span>
-    <div class="pocket-bottom"><div class="pocket-hint">Drag to move · Scroll to zoom</div><div class="pocket-distance"><span class="pocket-scale"></span><span class="pocket-metres"></span></div></div>`;
+    <div class="pocket-distance"><span class="pocket-metres"></span><span class="pocket-scale"></span></div>`;
 }

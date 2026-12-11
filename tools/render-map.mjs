@@ -19,6 +19,13 @@ try {
   await settled();
   assert.ok(!await page.evaluate('document.getElementById("intro") || document.getElementById("enter")'), 'The village map should open directly.');
   report.initial = await page.evaluate('window.__lacebyMap.state');
+  assert.equal(await page.evaluate('document.querySelector("[data-action=overview]").getAttribute("aria-pressed")'), 'true', 'The opening view must be Whole Village.');
+  assert.equal(await page.evaluate('document.querySelector(".pocket-panel-toggle").getAttribute("aria-expanded")'), mobile ? 'false' : 'true', 'The map panel must start closed on small screens.');
+  const layout = await page.evaluate('(() => {const map=document.getElementById("map").getBoundingClientRect(),hint=document.querySelector(".pocket-hint").getBoundingClientRect(),scale=document.querySelector(".pocket-distance").getBoundingClientRect(),nav=document.querySelector(".pocket-places").getBoundingClientRect(),panel=document.querySelector(".pocket-panel").getBoundingClientRect();return {hintCenter:hint.x+hint.width/2-map.x,mapCenter:map.width/2,scaleLeft:scale.x-map.x,scaleBottom:map.bottom-scale.bottom,separateScale:scale.top>nav.bottom,aboveNav:hint.bottom<nav.top,panelLeft:panel.x-map.x,panelTop:panel.y-map.y,hand:!!document.querySelector(".pocket-hint svg path"),navGap:parseFloat(getComputedStyle(document.querySelector(".pocket-places")).gap)}})()');
+  assert.ok(Math.abs(layout.hintCenter - layout.mapCenter) < 1 && layout.aboveNav && layout.hand, 'The hand-icon gesture hint must sit centred above navigation.');
+  assert.equal(layout.scaleLeft, mobile ? 14 : 35); assert.ok(layout.scaleBottom <= 12 && layout.separateScale, 'The scale must occupy its own bottom-left corner.');
+  assert.equal(layout.panelLeft, mobile ? 13 : 30); assert.equal(layout.panelTop, mobile ? 12 : 28);
+  assert.ok(layout.navGap >= 4, 'Navigation items need more breathing room.');
   assert.ok(await page.evaluate('document.getElementById("photoBtn").hidden'), 'Photo should be hidden.');
   assert.ok(!await page.evaluate('document.querySelector(".pocket-legend, [data-label=areas]")'), 'The legend and area toggle should be absent.');
   assert.equal(await page.evaluate('document.getElementById("pocket-options-title").textContent'), 'Options');
@@ -29,7 +36,7 @@ try {
   assert.equal(await page.evaluate('document.querySelector(".identity .stamp-line").textContent'), 'North East Lincolnshire');
   assert.equal(report.initial.yaw, 270, 'The map must start north-facing.');
   assert.ok(!page.requests.some(url => /models\/(sign|crest)\.glb/.test(url)), '3D models should load only when opened.');
-  assert.ok(report.initial.loadedChunks < report.initial.totalChunks, 'Initial view must not fetch the entire village.');
+  assert.ok(report.initial.needed > 1, 'Whole Village must still draw in separate sections.');
   assert.ok(report.initial.maxBuildingsPerTile < report.initial.villageBuildings / 2, 'No worker should build the entire village.');
   assert.ok(report.initial.maxConcurrent <= 2, 'Map drawing must have bounded concurrency.');
   await page.shot(`${out}/centre.png`);
@@ -42,13 +49,17 @@ try {
   await page.waitFor(`JSON.stringify(window.__lacebyMap.state.center) !== ${JSON.stringify(JSON.stringify(before))}`);
   await settled();
   report.dragged = await page.evaluate('window.__lacebyMap.state');
-  const drawnBeforeHome = report.dragged.rendered;
+  const drawnBeforeOverview = report.dragged.rendered;
+  await page.evaluate('document.querySelector("[data-action=overview]").click()'); await settled();
+  assert.deepEqual(await page.evaluate('window.__lacebyMap.state.center'), report.initial.center, 'Whole Village must restore the opening view.');
+  assert.equal(await page.evaluate('window.__lacebyMap.state.scale'), report.initial.scale);
+  assert.equal(await page.evaluate('window.__lacebyMap.state.rendered'), drawnBeforeOverview, 'Returning to a cached overview must reuse its rendered tiles.');
   await page.evaluate('document.getElementById("map").focus()');
   await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Home', code: 'Home', windowsVirtualKeyCode: 36 });
   await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Home', code: 'Home', windowsVirtualKeyCode: 36 });
   await settled();
-  assert.deepEqual(await page.evaluate('window.__lacebyMap.state.center'), report.initial.center, 'Home must restore the village centre.');
-  assert.equal(await page.evaluate('window.__lacebyMap.state.rendered'), drawnBeforeHome, 'Returning to a cached neighbourhood must reuse its rendered tiles.');
+  const square = JSON.parse(fs.readFileSync('public/map/manifest.json')).landmarks.find(l => l.id === 'square');
+  assert.deepEqual(await page.evaluate('window.__lacebyMap.state.center'), square.at, 'Home must restore the village centre.');
   if (mobile) {
     const r = await page.evaluate('(() => {const r=document.getElementById("map").getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()');
     const y = r.y + r.h * .7, x = r.x + r.w / 2;
@@ -112,7 +123,12 @@ try {
     assert.ok(report[id].scale <= 4.8, 'Focus navigation must obey the 200% zoom limit.');
     assert.ok(!await page.evaluate('document.querySelector(".pocket-outlines, .pocket-area, .pocket-label.selected")'), 'Place navigation must not highlight or outline map features.');
   }
-  assert.ok(report.fields.loadedChunks > report.initial.loadedChunks, 'Moving to another neighbourhood must request additional sections.');
+  assert.ok(report.fields.rendered > report.initial.rendered, 'Close views must draw their detailed sections separately from the overview.');
+  await page.evaluate('window.__lacebyMap.zoom(0)'); await settled();
+  assert.equal(await page.evaluate('window.__lacebyMap.state.scale'), .36, 'Zoom out must stop at 15%.');
+  assert.equal(await page.evaluate('document.querySelector(".pocket-zoom-value").value'), '15%');
+  assert.ok(await page.evaluate('document.querySelector("[data-action=out]").disabled'));
+  await page.shot(`${out}/minimum-zoom.png`);
   await page.evaluate('window.__lacebyMap.zoom(1000)'); await settled();
   assert.equal(await page.evaluate('window.__lacebyMap.state.scale'), 4.8, 'Zoom must stop at 200%.');
   assert.ok(await page.evaluate('document.querySelector("[data-action=in]").disabled'));
