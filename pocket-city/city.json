@@ -1,0 +1,325 @@
+{
+  "name": "Laceby",
+  "title": "Laceby village",
+  "region": "North East Lincolnshire",
+  "timezone": "Europe/London",
+  "level": 2.7,
+  "styles": {
+    "default": {
+      "facade": "house",
+      "wall": [
+        "#c78c72",
+        "#d4a180",
+        "#e7d6b7",
+        "#ba7863",
+        "#dbc4a3"
+      ],
+      "roof": "gabled",
+      "ridge": "long",
+      "pitch": 32,
+      "roofColour": [
+        "#847c79",
+        "#9c7664",
+        "#b18067",
+        "#716f74"
+      ],
+      "levels": 2,
+      "floor": 2.7,
+      "eaves": 0.25,
+      "shop": "none",
+      "bars": false,
+      "parapet": 0,
+      "rooftop": "none",
+      "rectFill": 0.65
+    },
+    "rules": [
+      {
+        "if": {
+          "type": [
+            "garage",
+            "garages",
+            "shed",
+            "service",
+            "greenhouse"
+          ]
+        },
+        "set": {
+          "levels": 1,
+          "height": 2.7,
+          "facade": "plain",
+          "roof": "flat"
+        }
+      },
+      {
+        "if": {
+          "maxArea": 40
+        },
+        "set": {
+          "levels": 1,
+          "height": 3.1
+        }
+      },
+      {
+        "if": {
+          "type": [
+            "bungalow",
+            "static_caravan"
+          ]
+        },
+        "set": {
+          "levels": 1
+        }
+      },
+      {
+        "if": {
+          "minArea": 450
+        },
+        "set": {
+          "levels": 1,
+          "roof": "flat",
+          "height": 5.5,
+          "facade": "plain"
+        }
+      }
+    ]
+  },
+  "buildings": {
+    "w404269383": {
+      "levels": 1,
+      "height": 3.1,
+      "facade": "plain",
+      "wall": "#c09277",
+      "roofColour": "#958274"
+    },
+    "w1188508588": {
+      "facade": "civic",
+      "wall": "#b78f76",
+      "roof": "hipped",
+      "roofColour": "#756d73",
+      "height": 3.8,
+      "levels": 1,
+      "pitch": 22,
+      "floor": 3.8,
+      "bay": 4.2,
+      "trim": "#e8d8bb"
+    },
+    "w1362621660": {
+      "facade": "glass",
+      "wall": "#d7d5ce",
+      "roof": "flat",
+      "roofColour": "#777b7d",
+      "height": 6.2,
+      "levels": 1,
+      "floor": 3.1,
+      "frame": "#6f777a",
+      "glass": [
+        "#b9d2cf",
+        "#a9c4cb"
+      ],
+      "parapet": 0.25,
+      "rooftop": "none"
+    },
+    "w1362682698": {
+      "facade": "glass",
+      "wall": "#d7d5ce",
+      "roof": "flat",
+      "roofColour": "#777b7d",
+      "height": 6.2,
+      "levels": 1,
+      "floor": 3.1,
+      "frame": "#6f777a",
+      "glass": [
+        "#b9d2cf",
+        "#a9c4cb"
+      ],
+      "parapet": 0.25,
+      "rooftop": "none"
+    }
+  },
+  "palette": {
+    "ground": "#eadfc9",
+    "road": "#b8aeb2",
+    "pavement": "#ebdfc8",
+    "walk": "#e6d7be",
+    "grass": "#b4d784",
+    "water": "#86b9b1",
+    "marking": "#f4ead3",
+    "kerb": "#e0cba6",
+    "paving": "#c6baa7"
+  },
+  "paving": {
+    "style": "slabs",
+    "size": 0.7,
+    "colour": "#c6baa7"
+  },
+  "lamp": {
+    "auto": false
+  },
+  "trees": {
+    "default": {
+      "style": 6,
+      "colours": [
+        "#8ab673",
+        "#adca7c",
+        "#91b36e"
+      ],
+      "height": 7,
+      "vary": 0.35
+    },
+    "rules": []
+  },
+  "seasons": [
+    {
+      "id": "spring",
+      "label": "Spring",
+      "leaves": "spring",
+      "grass": "#b9d989",
+      "crowd": 0,
+      "note": {
+        "text": "Meteorological spring is March, April and May.",
+        "source": "Met Office",
+        "url": "https://weather.metoffice.gov.uk/learn-about/met-office-for-schools/other-content/other-resources/our-seasons"
+      }
+    },
+    {
+      "id": "summer",
+      "label": "Summer",
+      "leaves": "summer",
+      "grass": "#b4d784",
+      "crowd": 0,
+      "note": {
+        "text": "Meteorological summer is June, July and August.",
+        "source": "Met Office",
+        "url": "https://weather.metoffice.gov.uk/learn-about/met-office-for-schools/other-content/other-resources/our-seasons"
+      }
+    },
+    {
+      "id": "autumn",
+      "label": "Autumn",
+      "leaves": "autumn",
+      "grass": "#bdc886",
+      "coats": true,
+      "crowd": 0,
+      "note": {
+        "text": "Meteorological autumn is September, October and November.",
+        "source": "Met Office",
+        "url": "https://weather.metoffice.gov.uk/learn-about/met-office-for-schools/other-content/other-resources/our-seasons"
+      }
+    },
+    {
+      "id": "winter",
+      "label": "Winter",
+      "leaves": "bare",
+      "grass": "#c8c9a3",
+      "coats": true,
+      "crowd": 0,
+      "note": {
+        "text": "Meteorological winter is December, January and February.",
+        "source": "Met Office",
+        "url": "https://weather.metoffice.gov.uk/learn-about/met-office-for-schools/other-content/other-resources/our-seasons"
+      }
+    }
+  ],
+  "months": [
+    "winter",
+    "winter",
+    "spring",
+    "spring",
+    "spring",
+    "summer",
+    "summer",
+    "summer",
+    "autumn",
+    "autumn",
+    "autumn",
+    "winter"
+  ],
+  "notes": [
+    {
+      "title": "The village",
+      "text": "Mapped footprints, streets, green spaces and trees come from OpenStreetMap. Houses, heights, colours, windows, planting and short driveway connections are simplified illustrations. The A46 connects the western roundabout to the BMW junction; buildings and landscape south of the bypass, the western service station, Aylesby and detached outlying properties are omitted.",
+      "links": [
+        {
+          "label": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "title": "St Margaret’s",
+      "text": "A medieval stone church with a west tower, battlements, pinnacles, nave, north aisle, chancel and south porch. Proportions and details are simplified for this village-scale map.",
+      "links": [
+        {
+          "label": "Historic England",
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1346952"
+        }
+      ]
+    },
+    {
+      "title": "Playing fields",
+      "text": "The two adjacent courts share one connected tennis apron. The illustrative football pitch is 90 × 57.6 metres, reduced by 10% in both directions from the 100 × 64 metre reference, with its goals north and south.",
+      "links": [
+        {
+          "label": "Council site plan",
+          "url": "https://www.nelincs.gov.uk/assets/uploads/2022/01/Butt-Lane-Brochure.pdf"
+        },
+        {
+          "label": "FA recommended pitch dimensions",
+          "url": "https://www.thefa.com/-/media/files/pdf/Get-Involved/pitch-sizes---metric.ashx"
+        }
+      ]
+    },
+    {
+      "title": "School and library",
+      "text": "Stanford Primary Academy and the Stanford Centre community library sit on Cooper Lane. Their forms follow mapped footprints, with illustrative roofs, heights and windows.",
+      "links": [
+        {
+          "label": "Stanford school",
+          "url": "https://www.stanfordschool.org/office/contact.html"
+        },
+        {
+          "label": "Stanford Centre",
+          "url": "https://www.lacebyvillagecouncil.gov.uk/community/laceby-village-council-20933/stanford-centre--laceby-library/"
+        }
+      ]
+    },
+    {
+      "title": "The square",
+      "text": "The village square is a modest road-side meeting place. This map leaves its central paved space empty.",
+      "links": [
+        {
+          "label": "Laceby circular walk",
+          "url": "https://www.nelincs.gov.uk/assets/uploads/2021/01/Laceby-Circular-2020.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Estates and community",
+      "text": "The Estates menu groups The Mulberries, Bishops Grange at Blyth Way, and Levesbi Park at Field Head Road, with labels and no estate boundaries. Laceby Allotments, Laceby Cemetery, Rookery House and the Royal British Legion are highlighted.",
+      "links": [
+        {
+          "label": "Bishops Grange",
+          "url": "https://www.croftsestateagents.co.uk/properties/property/12328249-blyth-way-laceby"
+        },
+        {
+          "label": "Royal British Legion",
+          "url": "https://branches.britishlegion.org.uk/counties/lincolnshire/branches-contacts/"
+        },
+        {
+          "label": "Levesbi Park",
+          "url": "https://joywalker.co.uk/property/plot-135-9-field-head-road-laceby/"
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "label": "Pocket City · April Zhu",
+      "url": "https://april-zhu.com/pocketcity"
+    },
+    {
+      "label": "OpenStreetMap contributors · ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+/* Floating controls and compass follow the Mulberries Pocket City shell. */
+.pocket-map { --map-paper: #f7f2e7; --map-ink: #405449; overflow: hidden; background: var(--map-paper); color: var(--map-ink); touch-action: auto; outline-offset: -4px; cursor: grab; }
+.pocket-interaction { position: absolute; inset: 0; touch-action: none; }
+.pocket-map.dragging { cursor: grabbing; }
+.pocket-tiles { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.pocket-tile { position: absolute; display: block; transform-origin: 0 0; }
+.pocket-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pocket-label { position: absolute; left: 0; top: 0; width: max-content; max-width: 180px; padding: 5px 8px; border: 1px solid #c9bda6; border-radius: 4px; background: #fffaf0ed; color: #5d4c3d; font: 500 11px/1.25 var(--sans); pointer-events: auto; transform: translate(-50%, -100%); }
+.pocket-label::after { content: ''; position: absolute; left: calc(50% - 2px); bottom: -5px; width: 4px; height: 4px; border-radius: 50%; background: #9b7057; }
+.pocket-label:hover { background: #fffdf7; border-color: #a38b6d; }
+.pocket-label.estate { color: #476347; border-color: #a7b59b; }
+.pocket-street { position: absolute; width: max-content; color: #71665a; font: italic 11px/1.2 var(--serif); text-shadow: -1px -1px #f7f2e7, 1px 1px #f7f2e7; transform: translate(-50%, -50%); }
+.pocket-panel { position: absolute; left: 18px; top: 18px; width: 221px; max-height: calc(100% - 155px); overflow: auto; padding: 13px; border: 1px solid #c8cbba; border-radius: 10px; background: #fffcf2f5; box-shadow: 0 3px 0 #5564430a, 0 5px 12px #414d3510; cursor: default; touch-action: pan-y; }
+.pocket-panel-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; color: #405449; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.pocket-panel-toggle svg { width: 14px; height: 14px; }
+.pocket-panel-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+.pocket-panel h2 { margin: 15px 0 9px; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #63715d; }
+.pocket-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pocket-chip { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px; border: 1px solid #d7d7c9; border-radius: 6px; background: #fbfaf1; font-size: 11px; }
+.pocket-chip svg { width: 15px; height: 15px; }
+.pocket-chip[data-season=spring] svg { color: #8b985b; }
+.pocket-chip[data-season=summer] svg { color: #c28b34; }
+.pocket-chip[data-season=autumn] svg { color: #b56b38; }
+.pocket-chip[data-season=winter] svg { color: #6a8d9a; }
+.pocket-chip[aria-pressed=true] { background: #e9efe1; border-color: #81977b; color: #294e3e; font-weight: 650; }
+.pocket-options { margin-top: 13px; padding-top: 5px; border-top: 1px solid #d3d5c7; }
+.pocket-options h2 { margin-top: 9px; }
+.pocket-check { display: grid; grid-template-columns: 35px 1fr 15px; align-items: center; gap: 6px; min-height: 37px; padding: 2px 5px; border-radius: 5px; font-size: 12px; font-weight: 550; cursor: pointer; user-select: none; }
+.pocket-check:hover { background: #ececdf; }
+.pocket-check svg { width: 32px; height: 31px; }
+.pocket-check input { margin: 0; width: 15px; height: 15px; accent-color: #36594b; cursor: pointer; }
+.pocket-places { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 2px; max-width: calc(100% - 34px); padding: 4px; overflow-x: auto; scrollbar-width: none; border: 1px solid #c1c7b8; border-radius: 10px; background: #fffcf2f5; box-shadow: 0 3px 0 #7b80661a, 0 3px 10px #4d543614; cursor: default; touch-action: pan-x; }
+.pocket-places::-webkit-scrollbar { display: none; }
+.pocket-places button { flex: none; min-height: 32px; padding: 0 11px; border-radius: 6px; color: #56645a; font-size: 11px; font-weight: 550; white-space: nowrap; }
+.pocket-places button:hover { background: #ececdf; }
+.pocket-places button[aria-pressed=true] { background: #3e6350; color: #fffcf0; }
+.pocket-estates { flex: none; min-width: 90px; max-width: 195px; padding: 0 8px; border: 0; border-radius: 6px; color: #56645a; background: transparent; font: 550 11px var(--sans); cursor: pointer; }
+.pocket-estates:hover { background-color: #ececdf; }
+.pocket-estates.selected { background-color: #3e6350; color: #fffcf0; }
+.pocket-estates option { background: #fffcf2; color: #405449; }
+.pocket-tools { position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid #c1c7b8; border-radius: 10px; background: #fffcf2f5; box-shadow: 0 3px 0 #7b80661a, 0 3px 10px #4d543614; cursor: default; }
+.pocket-tools button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 5px; font-size: 20px; }
+.pocket-tools button svg { width: 18px; height: 18px; }
+.pocket-tools button:hover { background: #e8ecdf; }
+.pocket-tools button:disabled { opacity: .4; cursor: default; }
+.pocket-zoom-value { min-width: 34px; text-align: center; font: 10px var(--mono); color: #69745f; }
+.pocket-compass { position: absolute; right: 20px; top: 73px; width: 66px; height: 71px; padding: 0; border-radius: 50%; }
+.pocket-compass svg { width: 100%; height: 100%; }
+.pocket-bottom { position: absolute; left: 19px; bottom: max(75px, calc(env(safe-area-inset-bottom) + 56px)); text-align: left; color: #78806d; cursor: default; pointer-events: none; }
+.pocket-hint { margin-bottom: 10px; font: italic 12px var(--serif); }
+.pocket-distance { display: flex; gap: 7px; align-items: center; font: 9px var(--mono); }
+.pocket-scale { display: block; height: 5px; border: solid #887b67; border-width: 0 1px 1px; }
+.pocket-progress { position: absolute; right: 20px; top: 153px; color: #94836c; font-size: 10px; pointer-events: none; }
+@media (max-width: 700px) {
+ .pocket-panel { left: 10px; top: 10px; width: 205px; padding: 10px; max-height: calc(100% - 135px); }
+ .pocket-panel:has(.pocket-panel-toggle[aria-expanded=false]) { width: 114px; }
+ .pocket-tools { right: 10px; top: 10px; gap: 0; padding: 3px; }
+ .pocket-tools button { width: 28px; height: 30px; }
+ .pocket-zoom-value { min-width: 30px; font-size: 9px; }
+ .pocket-compass { right: 12px; top: 61px; width: 48px; height: 54px; }
+ .pocket-progress { right: 12px; top: 120px; }
+ .pocket-places { bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100% - 20px); padding: 3px; }
+ .pocket-places button { padding: 0 9px; font-size: 10px; min-height: 30px; }
+ .pocket-estates { min-width: 80px; max-width: 170px; font-size: 10px; }
+ .pocket-bottom { left: 12px; bottom: max(63px, calc(env(safe-area-inset-bottom) + 48px)); }
+ .pocket-hint { max-width: 220px; font-size: 10px; margin-bottom: 7px; }
+ .pocket-label { padding: 4px 6px; font-size: 10px; max-width: 140px; }
+}
+@media (max-height: 480px) { .pocket-panel { max-height: calc(100% - 90px); } .pocket-hint { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .pocket-tile { animation: tile-in .12s ease-out; } @keyframes tile-in { from { opacity: 0; } to { opacity: 1; } } }

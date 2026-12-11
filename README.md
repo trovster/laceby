@@ -1,10 +1,49 @@
 # Laceby
 
-An interactive map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using Three.js for the object viewer and Leaflet with OpenStreetMap tiles for the map. It follows the setup of the neighbouring `photogrammetry` project and is prepared for GitHub Pages at <https://laceby.trovster.com/>.
+An interactive Pocket City map and 3D objects from Laceby, Lincolnshire, UK. A static Vite + TypeScript project, using the Pocket City drawing kit for the village and Three.js for the sign and crest. It is prepared for GitHub Pages at <https://laceby.trovster.com/>.
 
-The opening view is a centred, slowly rotating 3D village sign, with drag, zoom and pan controls. **Enter** opens the map template; this button is centred on mobile. There is no header or footer on the opening view.
+The site opens directly on the north-facing village map. The sign and crest load on demand in large, transparent 3D popovers; their square close buttons sit over Notes in the top-right navigation, while the background stays blurred. A click at least 50 px beyond either side of the projected model closes it; dragging and nearby clicks remain safe. The header matches Mulberries, including its North East Lincolnshire subtitle, with a small vector illustration of the village sign beside Laceby.
 
-The map uses Leaflet and OpenStreetMap tiles, centred on Laceby. Its navigation includes **Sign** for the village sign, **Crest** for the shield, **Photo** for the original sign photograph and **Notes** for controls and credits. The map is a starting template for exploring the town and can be replaced with a Three.js street scene.
+The map covers Laceby, including the A46 between the western A18/Barton Street junction and the eastern Marshall BMW junction. Aylesby and two detached outlying housing pockets are excluded. Generic low-detail houses follow real OpenStreetMap footprints. St Margaret’s Church, Butt Lane playing fields, Stanford school and the community library, and the village square receive extra detail. The Mulberries, Bishops Grange (the Blyth Way estate), Levesbi Park (Field Head Road), the allotments, Laceby Cemetery, Rookery House and the Royal British Legion are labelled focus areas. Place navigation moves the view without highlighting or outlining the mapped area. Estates are grouped in one dropdown. Properties and landscape south of the A46, the western service station, the selected blocks and houses west of Cooper Lane, and detached outlying properties are omitted; only the two bypass carriageways remain along the southern edge. The map edges taper gently into warm paper.
+
+Drag to move and scroll/pinch to zoom, up to 200%. The map stays north-facing; the fixed compass artwork matches Mulberries. Arrow keys move, +/− zoom, and Home returns to the centre. The top-left floating panel contains four seasons and an Options section for Road Names and Place Names, with Mulberries-style icons and right-aligned checkboxes; zoom controls sit on the right, gestures and scale on the left, and the horizontally scrollable focus tabs and Estates dropdown at the bottom centre. Road names follow their mapped direction and repeat along longer streets, including Cooper Lane, Grimsby Road, Charles Avenue, Keith Crescent and Hawerby Road. Overlapping labels and labels under controls are hidden. Attribution and research links live in Notes.
+
+The navigation contains **Sign**, **Crest** and **Notes**. The Photo button is hidden. The map occupies the full workspace beneath it.
+
+## Pocket City map
+
+The integration follows the neighbouring Mulberries project's approach: the unmodified Pocket City kit is vendored with its licence and runs inside background workers. `src/pocket-city/landmarks.js` uses its landmark extension; `terrain.js` adapts the display plinth into continuous, low-detail map ground. The palette, projection, building/roof painters and foliage come from Pocket City; the local roof adapter clips slopes and attic faces to measured house outlines.
+
+This is a streamed atlas, rather than a single full-village canvas:
+
+- `public/map/manifest.json` is a small spatial index. Village data is split into 180 m geographic chunks, fetched only for visible sections and a neighbouring margin. The visible village sections load immediately on arrival; 3D model files wait until their popovers are opened.
+- At most two workers draw raster tiles, prioritising the centre of the viewport. Each job constructs only buildings intersecting that tile, including roof/shadow overlap. Overview zoom uses smaller tiles to keep jobs bounded too.
+- Dragging and zoom transform existing tiles immediately, reusing the last complete zoom level while new sections are drawn. Every tile uses the fixed north-facing Pocket City camera. Shared edge bleed and opaque paper prevent seams at fractional zoom.
+- Raster memory is budgeted to 64 × 384² pixels on desktop, 40 × 384² on touch devices, at a maximum device-pixel ratio of 1.5. Data has a separate 96-chunk cache. Hidden tabs and open dialogs pause new work; HMR disposes workers, canvases and requests.
+- Street/building positions are measured; heights, generic façades, garden trees, short driveway connections, football markings and small furniture are illustrative. Research links are retained in the in-page Notes. Local research and audit reports under `pocket-city/` are ignored; `pocket-city/city.json` and the vendored kit remain required build inputs.
+
+Every generic residential roof is clipped to its measured footprint, including closed attic faces at irregular corners. Attached homes in simple rows share a ridge frame and roof colour. Automated checks cover all 1,492 residential footprints, including 648 homes with a shared ridge. OSM supplies no roof-shape tags here, so this checks drawing geometry rather than claiming surveyed roof forms. The tennis site contains two connected courts; the football pitch is 90 m north-to-south and 50 m east-to-west, with goals north and south. The square stays empty.
+
+The committed map was prepared from the 10 December 2026 OSM extract: 1,539 buildings and 255 mapped/illustrative trees, in 65 data chunks, with 1,169 illustrative driveway links. The source plot is 2,400 m square; the displayed boundary follows Laceby and its road connections rather than that square. Runtime map requests use the site's own files and need no external map API.
+
+To regenerate map data, use Python 3.9+ with Shapely installed:
+
+```sh
+python3 tools/map/prepare.py --fetch
+```
+
+Omit `--fetch` to reuse `pocket-city/work/osm.json`. The authoring script uses the vendored skill's fetch, plot and prep tools, drives on the left, retains the bypass and both junctions, simplifies the northwest A18 approach, removes roads west of the roundabout, the northern dogleg, the isolated house and detached outlying parcels, corrects sports courts tagged as buildings, and writes the reviewed runtime assets and manifest. Intermediate extracts and standalone check pages stay in ignored `pocket-city/work/`, which the development server also blocks. Ordinary builds need neither Python nor network access.
+
+For headless visual and streaming checks (Chrome/Chromium required; set `CHROME` if needed), run against Flock:
+
+```sh
+npm run render:map
+npm run render:map -- --mobile
+npm run render:map -- --dist
+npm run render:map -- --dist --roof-audit
+```
+
+The checks verify lazy initial loading, bounded drawing jobs, mouse/touch panning, fixed north orientation through mouse/touch gestures, pinch zoom, keyboard reset, tile reuse, landmark/estate navigation, mobile tab scrolling, the 200% limit, blurred model popovers with square close over Notes and guarded side dismissal, seasons, cache limits and absence of runtime OSM API requests. `--dist` serves the built files directly through Chrome's test protocol, so a second development server is unnecessary. `--roof-audit` captures close views covering every residential roof and writes a coverage report. Screenshots and reports go to ignored `shots/`. The church was also checked through the skill's standalone build/render tools from six yaws and above.
 
 ## Local development
 
@@ -60,9 +99,9 @@ The original `crest.glb` is also kept in the repository root, blocked by the dev
 npm run optimise:crest
 ```
 
-The shared loader includes Meshopt decoding. Both models are framed to fit the viewport, auto-rotate unless reduced motion is requested, and support orbiting, zooming and panning. The sign dialog reuses the opening view's renderer. The crest loads only when its popover is first opened and is reused on subsequent visits. Animation pauses while a model is hidden or the page is hidden. Map entry and Photo remain available if WebGL or model loading fails.
+The shared loader includes Meshopt decoding. Both models are framed to fit the viewport, auto-rotate unless reduced motion is requested, and support orbiting, zooming and panning. Each model loads only when its popover is first opened and is reused on subsequent visits. The dialog and canvas are transparent, their backdrop blurs the map, and the models fill the available viewport. Animation pauses while a model is hidden or the page is hidden. The village map remains available if WebGL or model loading fails.
 
-`src/viewer.ts` owns the shared model renderer, `src/map.ts` owns the map template, and `src/main.ts` handles entry and popovers. Published assets must be listed in `tools/public-assets.json`.
+`src/viewer.ts` owns the shared model renderer, `src/pocket-city/` owns the village map, and `src/main.ts` handles startup and popovers. Published assets must be listed in `tools/public-assets.json`.
 
 ## Social previews and icons
 
@@ -96,8 +135,8 @@ The CNAME files alone do not configure the custom domain for an Actions deployme
 
 - [Three.js](https://threejs.org/) — MIT; the viewer uses OrbitControls and GLTFLoader.
 - [Hugeicons](https://hugeicons.com/) — MIT; interface icons use the official free Stroke Rounded package, with a 3D view icon for the model.
-- [Leaflet](https://leafletjs.com/) — BSD-2-Clause.
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with attribution displayed on the map. Tiles use the standard HTTPS service and normal browser caching; follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and choose another provider if traffic outgrows the community service. Change the tile layer in `src/map.ts` to switch providers.
-- The village centre, `53.541148, -0.169076`, comes from the [Gazetteer of British Place Names](https://gazetteer.org.uk/place/Laceby%2C_Lincolnshire_25200).
+- [Pocket City](https://april-zhu.com/pocketcity) by April Zhu — PolyForm Noncommercial 1.0.0, including the iso-figure MIT notice. The complete licence and attribution are in `vendor/pocket-city/`. This project is personal and non-commercial.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, with attribution in Notes. The committed extract is processed locally into data chunks, rather than requesting public map tiles at runtime.
+- Landmark references include [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1346952), [North East Lincolnshire Council](https://www.nelincs.gov.uk/assets/uploads/2022/01/Butt-Lane-Brochure.pdf), Stanford school and Laceby Village Council. References are retained in the in-page Notes.
 
 A personal, non-commercial project. Project code and future models are unlicensed unless stated otherwise.

@@ -9,6 +9,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 export interface ModelViewer {
   load(url: string, progress: (percent: number | undefined) => void): Promise<void>;
   setActive(value: boolean): void;
+  getScreenBounds(): { left: number; right: number; top: number; bottom: number } | undefined;
   dispose(): void;
 }
 
@@ -48,7 +49,7 @@ export function setupViewer(element: HTMLElement, label = 'Laceby village sign')
 
   function frameModel() {
     const tan = Math.tan(camera.fov * Math.PI / 360);
-    const distance = Math.max(size.y / (2 * tan), size.x / (2 * tan * camera.aspect)) * 1.16 + size.z / 2;
+    const distance = Math.max(size.y / (2 * tan), size.x / (2 * tan * camera.aspect)) * 1.08 + size.z / 2;
     camera.position.set(0, 0, distance);
     controls.target.set(0, 0, 0);
     controls.minDistance = Math.max(size.z, .3);
@@ -96,10 +97,23 @@ export function setupViewer(element: HTMLElement, label = 'Laceby village sign')
     lastFrame = performance.now();
     renderer.setAnimationLoop(active && !document.hidden ? render : null);
   }
+  function getScreenBounds() {
+    if (!loaded || disposed) return;
+    content.updateWorldMatrix(true, true); camera.updateMatrixWorld();
+    const box = new Box3().setFromObject(content), rect = element.getBoundingClientRect();
+    const points = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const p = new Vector3(x, y, z).project(camera);
+      points.push([rect.left + (p.x + 1) * rect.width / 2, rect.top + (1 - p.y) * rect.height / 2]);
+    }
+    return { left: Math.min(...points.map(p => p[0])), right: Math.max(...points.map(p => p[0])),
+      top: Math.min(...points.map(p => p[1])), bottom: Math.max(...points.map(p => p[1])) };
+  }
   document.addEventListener('visibilitychange', updateAnimation);
 
   return {
     load,
+    getScreenBounds,
     setActive(value) {
       if (disposed) return;
       active = value;

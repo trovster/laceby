@@ -26,18 +26,17 @@
     "audit": "node tools/audit-public.mjs",
     "optimise:sign": "node tools/optimise-model.mjs sign",
     "optimise:crest": "node tools/optimise-model.mjs crest",
+    "render:map": "node tools/render-map.mjs",
     "branding": "node tools/render-branding.mjs"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "4.4.0",
-    "leaflet": "1.9.4",
     "three": "0.187.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
-    "@types/leaflet": "1.9.23",
     "@types/node": "24.19.4",
     "@types/three": "0.187.0",
     "meshoptimizer": "1.3.0",
