@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>Laceby</title>
-    <meta name="description" content="The Laceby village sign in interactive 3D, with the original photograph. Lincolnshire, England.">
+    <meta name="description" content="Explore Laceby, Lincolnshire, through an interactive map, 3D village sign and crest.">
     <meta name="theme-color" content="#eceff2">
     <link rel="canonical" href="https://laceby.trovster.com/">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Laceby">
     <meta property="og:locale" content="en_GB">
     <meta property="og:title" content="Laceby">
-    <meta property="og:description" content="The Laceby village sign in interactive 3D, with the original photograph. Lincolnshire, England.">
+    <meta property="og:description" content="Explore Laceby, Lincolnshire, through an interactive map, 3D village sign and crest.">
     <meta property="og:url" content="https://laceby.trovster.com/">
     <meta property="og:image" content="https://laceby.trovster.com/og-image.png">
     <meta property="og:image:secure_url" content="https://laceby.trovster.com/og-image.png">
@@ -28,33 +28,37 @@
     <meta property="og:image:alt" content="A 3D rendering of the gold Laceby village sign, featuring a church and red cross, beside the Laceby title on a muted grey background.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Laceby">
-    <meta name="twitter:description" content="The Laceby village sign in interactive 3D, with the original photograph. Lincolnshire, England.">
+    <meta name="twitter:description" content="Explore Laceby, Lincolnshire, through an interactive map, 3D village sign and crest.">
     <meta name="twitter:image" content="https://laceby.trovster.com/og-image.png">
     <meta name="twitter:image:alt" content="A 3D rendering of the gold Laceby village sign, featuring a church and red cross, beside the Laceby title on a muted grey background.">
   </head>
   <body>
-    <header id="topbar" class="topbar" hidden inert>
-      <h1 class="wordmark">Laceby</h1>
+    <header id="topbar" class="topbar">
+      <div class="brand"><img class="sign-mark" src="/images/sign.svg" width="42" height="49" alt="" aria-hidden="true"><div class="identity"><h1 class="wordmark">Laceby</h1><p class="stamp-line">North East Lincolnshire</p></div></div>
       <nav class="topnav" aria-label="About Laceby">
-        <a id="mulberriesBtn" href="https://mulberries.trovster.com" class="button" target="_blank" rel="noopener noreferrer" aria-label="The Mulberries (opens in a new tab)"><span>The Mulberries</span><svg data-icon="arrow-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></a>
-        <button id="signBtn" class="button" type="button" aria-haspopup="dialog" aria-controls="sign"><svg data-icon="3d" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>3D</span></button>
-        <button id="photoBtn" class="button" type="button" aria-haspopup="dialog" aria-controls="photo"><svg data-icon="photo" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Photo</span></button>
-        <button id="notesBtn" class="button" type="button" aria-haspopup="dialog" aria-controls="notes"><svg data-icon="book" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Notes</span></button>
+        <button id="signBtn" aria-label="Sign" class="button" type="button" aria-haspopup="dialog" aria-controls="sign"><svg data-icon="crest" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Sign</span></button>
+        <button id="crestBtn" aria-label="Crest" class="button" type="button" aria-haspopup="dialog" aria-controls="crest"><svg data-icon="crest" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Crest</span></button>
+        <button id="photoBtn" class="button" type="button" aria-haspopup="dialog" aria-controls="photo" hidden><svg data-icon="photo" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Photo</span></button>
+        <button id="notesBtn" aria-label="Notes" class="button" type="button" aria-haspopup="dialog" aria-controls="notes"><svg data-icon="book" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Notes</span></button>
       </nav>
     </header>
-    <section id="intro" class="intro" aria-label="Laceby village sign">
-      <div id="sign-stage" class="sign-stage">
-        <div id="viewer" aria-label="Interactive 3D village sign"></div>
-        <p id="viewer-status" class="status" role="status">Loading sign…</p>
-      </div>
-      <button id="introPhotoBtn" class="button intro-photo" type="button" aria-haspopup="dialog" aria-controls="photo"><svg data-icon="photo" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg><span>Photo</span></button>
-    </section>
-    <main id="map-view" class="workspace" aria-label="Map of Laceby" tabindex="-1" hidden inert>
+    <main id="map-view" class="workspace" aria-label="Map of Laceby" tabindex="-1">
       <div id="map" aria-label="Interactive map of Laceby, Lincolnshire"></div>
       <p id="map-status" class="status map-status" role="status" hidden></p>
     </main>
-    <dialog id="sign" class="sign-dialog" aria-label="3D Laceby village sign">
+    <dialog id="sign" class="model-dialog" aria-label="3D Laceby village sign">
       <button id="closeSign" class="close" type="button" aria-label="Close 3D sign"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
+      <div id="sign-stage" class="model-stage">
+        <div id="viewer" aria-label="Interactive 3D village sign"></div>
+        <p id="viewer-status" class="status" role="status">Loading sign…</p>
+      </div>
+    </dialog>
+    <dialog id="crest" class="model-dialog" aria-label="3D Laceby crest">
+      <button id="closeCrest" class="close" type="button" aria-label="Close 3D crest"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
+      <div class="model-stage">
+        <div id="crest-viewer" aria-label="Interactive 3D crest"></div>
+        <p id="crest-status" class="status" role="status">Loading crest…</p>
+      </div>
     </dialog>
     <dialog id="photo" class="photo-dialog" aria-label="Original photo of the Laceby village sign">
       <button id="closePhoto" class="close" type="button" aria-label="Close photo"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
@@ -65,9 +69,13 @@
       <div class="dialog-body">
         <p>An ongoing exploration of Laceby, Lincolnshire, through its streets and objects. A personal project by <a href="https://www.trovster.com">Trevor Morris</a>.</p>
         <dl class="source-list">
-          <dt>The sign</dt><dd>Drag to rotate, scroll or pinch to zoom, and right-drag to pan. Arrow keys pan when the sign is focused. Rotation follows your system’s reduced-motion preference.</dd>
-          <dt>The map</dt><dd>Drag to move around the village. Scroll or pinch to zoom.</dd>
-          <dt>Credits</dt><dd>3D rendering with <a href="https://threejs.org/">Three.js</a>. Mapping with <a href="https://leafletjs.com/">Leaflet</a> and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</dd>
+          <dt>The 3D models</dt><dd>Open Sign for the village sign or Crest for the shield. Drag to rotate, scroll or pinch to zoom, and right-drag to pan. Arrow keys pan when the model is focused. Rotation follows your system’s reduced-motion preference.</dd>
+          <dt>The village map</dt><dd>The map opens in Whole Village facing north and keeps that orientation. Drag to move, scroll or pinch to zoom between 15% and 200%. Arrow keys move, +/− zoom, and Home returns to the centre. The map panel contains seasons and label options and starts closed on small screens. The bottom tabs focus places, with housing developments grouped under Estates. Click a place label to expand it into an information card with links. Close, Escape or a click elsewhere folds it back into the map.</dd>
+          <dt>Landmarks</dt><dd><a href="https://historicengland.org.uk/listing/the-list/list-entry/1346952">St Margaret’s Church</a>, <a href="https://www.nelincs.gov.uk/assets/uploads/2022/01/Butt-Lane-Brochure.pdf">Butt Lane playing fields</a>, <a href="https://www.stanfordschool.org/office/contact.html">Stanford school</a>, the <a href="https://www.lacebyvillagecouncil.gov.uk/community/laceby-village-council-20933/stanford-centre--laceby-library/">Stanford Centre library</a> and the <a href="https://www.nelincs.gov.uk/assets/uploads/2021/01/Laceby-Circular-2020.pdf">village square</a> anchor the map.</dd>
+          <dt>Estates and community</dt><dd>The <a href="https://mulberries.trovster.com/">Mulberries</a>, <a href="https://www.croftsestateagents.co.uk/properties/property/12328249-blyth-way-laceby">Bishops Grange</a> at Blyth Way, <a href="https://joywalker.co.uk/property/plot-135-9-field-head-road-laceby/">Levesbi Park</a> at Field Head Road, <a href="https://www.lacebyvillagecouncil.gov.uk/community/laceby-village-council-20933/allotments/">Laceby Allotments</a>, <a href="https://www.lacebyvillagecouncil.gov.uk/community/laceby-village-council-20933/laceby-cemetery/">Laceby Cemetery</a>, Rookery House, and <a href="https://branches.britishlegion.org.uk/counties/lincolnshire/branches-contacts/">Laceby Royal British Legion</a> are labelled. The eastern view reaches <a href="https://www.marshall.co.uk/bmw/contact-us/marshall-bmw-of-grimsby/">Marshall BMW Grimsby</a> and its junction.</dd>
+          <dt>Sports grounds</dt><dd>The two adjacent tennis courts share one connected apron. The football pitch is drawn north-to-south at an illustrative 90 × 50 metres, with 7.32 × 2.44 metre goals based on the <a href="https://www.thefa.com/-/media/files/pdf/Get-Involved/pitch-sizes---metric.ashx">FA reference</a>. Court and pitch markings are illustrative within the mapped site.</dd>
+          <dt>What is illustrated</dt><dd>Streets and building footprints follow OpenStreetMap. Houses are generic; building heights, roofs, colours, garden planting, short driveway connections, football markings and small street details are illustrative. The two A46 carriageways connect the western roundabout to the BMW junction, where the map fades out. Buildings and landscape south of the bypass, the western service station, Aylesby and isolated outlying properties are left off. The edges taper gently into paper. Estates are labelled without boundaries. House roof geometry follows the footprints and attached rows; actual roof forms and materials remain illustrative where the source has no roof data.</dd>
+          <dt>Credits</dt><dd>Map drawn with <a href="https://april-zhu.com/pocketcity">Pocket City by April Zhu</a>, including the iso-figure drawing kit by Tolga Cohce. Pocket City is licensed for non-commercial use. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). The sign and crest use <a href="https://threejs.org/">Three.js</a>. Seasonal months follow the <a href="https://weather.metoffice.gov.uk/learn-about/met-office-for-schools/other-content/other-resources/our-seasons">Met Office</a>; planting changes are illustrative.</dd>
         </dl>
       </div>
     </dialog>

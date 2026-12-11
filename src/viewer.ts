@@ -6,16 +6,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-export interface SignViewer {
+export interface ModelViewer {
   load(url: string, progress: (percent: number | undefined) => void): Promise<void>;
   setActive(value: boolean): void;
+  getScreenBounds(): { left: number; right: number; top: number; bottom: number } | undefined;
   dispose(): void;
 }
 
-export function setupViewer(element: HTMLElement): SignViewer {
+export function setupViewer(element: HTMLElement, label = 'Laceby village sign'): ModelViewer {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.domElement.setAttribute('aria-label', 'Laceby village sign. Drag to rotate, scroll to zoom, right-drag or use arrow keys to pan.');
+  renderer.domElement.setAttribute('aria-label', `${label}. Drag to rotate, scroll to zoom, right-drag or use arrow keys to pan.`);
   renderer.domElement.tabIndex = 0;
   element.append(renderer.domElement);
 
@@ -46,9 +47,9 @@ export function setupViewer(element: HTMLElement): SignViewer {
   let disposed = false;
   let lastFrame = performance.now();
 
-  function frameSign() {
+  function frameModel() {
     const tan = Math.tan(camera.fov * Math.PI / 360);
-    const distance = Math.max(size.y / (2 * tan), size.x / (2 * tan * camera.aspect)) * 1.16 + size.z / 2;
+    const distance = Math.max(size.y / (2 * tan), size.x / (2 * tan * camera.aspect)) * 1.08 + size.z / 2;
     camera.position.set(0, 0, distance);
     controls.target.set(0, 0, 0);
     controls.minDistance = Math.max(size.z, .3);
@@ -63,13 +64,13 @@ export function setupViewer(element: HTMLElement): SignViewer {
     const box = new Box3().setFromObject(model);
     const originalSize = box.getSize(new Vector3());
     const extent = Math.max(originalSize.x, originalSize.y, originalSize.z);
-    if (!Number.isFinite(extent) || extent <= 0) throw Error('The sign has no visible geometry.');
+    if (!Number.isFinite(extent) || extent <= 0) throw Error('The model has no visible geometry.');
     model.position.sub(box.getCenter(new Vector3()));
     content.add(model);
     content.scale.setScalar(2.7 / extent);
     size = originalSize.multiplyScalar(2.7 / extent);
     loaded = true;
-    frameSign();
+    frameModel();
   }
 
   function resize() {
@@ -78,7 +79,7 @@ export function setupViewer(element: HTMLElement): SignViewer {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
-    if (loaded) frameSign();
+    if (loaded) frameModel();
   }
   const observer = new ResizeObserver(resize);
   observer.observe(element);
@@ -96,10 +97,23 @@ export function setupViewer(element: HTMLElement): SignViewer {
     lastFrame = performance.now();
     renderer.setAnimationLoop(active && !document.hidden ? render : null);
   }
+  function getScreenBounds() {
+    if (!loaded || disposed) return;
+    content.updateWorldMatrix(true, true); camera.updateMatrixWorld();
+    const box = new Box3().setFromObject(content), rect = element.getBoundingClientRect();
+    const points = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const p = new Vector3(x, y, z).project(camera);
+      points.push([rect.left + (p.x + 1) * rect.width / 2, rect.top + (1 - p.y) * rect.height / 2]);
+    }
+    return { left: Math.min(...points.map(p => p[0])), right: Math.max(...points.map(p => p[0])),
+      top: Math.min(...points.map(p => p[1])), bottom: Math.max(...points.map(p => p[1])) };
+  }
   document.addEventListener('visibilitychange', updateAnimation);
 
   return {
     load,
+    getScreenBounds,
     setActive(value) {
       if (disposed) return;
       active = value;
@@ -127,6 +141,7 @@ export function setupViewer(element: HTMLElement): SignViewer {
       });
       controls.dispose();
       renderer.dispose();
+      renderer.domElement.remove();
     },
   };
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 116" fill="none">
+  <defs><clipPath id="shield"><path d="M19 25Q50 10 81 25L80 70Q79 89 50 94Q21 89 20 70Z"/></clipPath></defs>
+  <path d="M16 26Q6 23 9 18Q19 21 22 12Q30 18 36 8Q50 12 64 8Q70 18 78 12Q81 21 91 18Q94 23 84 26L89 34L82 36L87 44L81 47L84 55L80 58L80 73Q78 94 50 98Q22 94 20 73L20 58L16 55L19 47L13 44L18 36L11 34Z" fill="#c5ad71" stroke="#796640" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 25Q50 10 81 25L80 70Q79 89 50 94Q21 89 20 70Z" fill="#eee8d4" stroke="#8f7a4e" stroke-width="1.5"/>
+  <g clip-path="url(#shield)">
+    <path d="M16 17H84V58H16Z" fill="#b5c9bf"/>
+    <path d="M16 53H84V60H16Z" fill="#66815b"/>
+    <path d="M23 55L27 36L31 55M71 55L76 35L81 55" fill="#2d675b"/>
+    <path d="M32 29H42V54H32Z" fill="#b1a786" stroke="#6f7667"/>
+    <path d="M31 29V24H33V28H36V23H38V28H41V24H43V30" fill="#c4b897" stroke="#6f7667"/>
+    <path d="M38 39H70V55H38Z" fill="#c4b492" stroke="#7c7b68"/>
+    <path d="M36 39L44 31H73L69 39Z" fill="#446b73" stroke="#3c5656"/>
+    <path d="M69 39L73 31L77 38V55H69Z" fill="#a99d7e"/>
+    <path d="M35 34Q37 30 39 34V40H35ZM45 45Q47 40 49 45V51H45ZM56 45Q58 40 60 45V51H56ZM71 45Q73 40 75 45V51H71Z" fill="#354e50"/>
+    <path d="M41 55V46L46 40L51 46V55Z" fill="#d7c7a2" stroke="#8c826c"/>
+    <path d="M44 55V48Q46 44 48 48V55" fill="#3d514c"/>
+    <path d="M18 58H82V96H18Z" fill="#eeeade"/>
+    <path d="M44 58H56V97H44ZM18 72H82V84H18Z" fill="#b63536"/>
+    <path d="M50 70Q44 77 48 81Q41 77 42 83Q46 82 48 86H52Q54 82 58 83Q59 77 52 81Q56 77 50 70ZM47 86H53L52 89H48Z" fill="#c5ad71" stroke="#8b7747" stroke-width=".5"/>
+  </g>
+  <path d="M12 89Q30 100 50 99Q70 100 88 89L95 106Q74 115 50 114Q26 115 5 106Z" fill="#cfb77d" stroke="#887347" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 93Q50 111 88 93M12 102Q50 116 88 102" stroke="#ad945e" stroke-width=".8"/>
+  <text x="50" y="109" text-anchor="middle" fill="#a63131" font-family="Georgia,serif" font-size="14" letter-spacing="1">LACEBY</text>
+</svg>

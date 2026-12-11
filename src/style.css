@@ -1,12 +1,12 @@
 :root {
-  --paper: #eceff2;
-  --panel: #f8f9fb;
-  --bar: #f3f5f7;
-  --ink: #1f2a33;
-  --muted: #5d6873;
-  --rule: #c6ccd3;
-  --accent: #3f6f8f;
-  --hover: #e1e5ea;
+  --paper: #f6f3e9;
+  --panel: #fffcf3;
+  --bar: #fbf9f0;
+  --ink: #263c35;
+  --muted: #626c60;
+  --rule: #cfcfc0;
+  --accent: #ac4931;
+  --hover: #ececdf;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: 'Helvetica Neue', Arial, sans-serif;
@@ -20,30 +20,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 svg { display: block; width: 17px; height: 17px; flex: none; }
-.topbar { grid-row: 1; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px; border-bottom: 1px solid var(--rule); background: var(--bar); position: relative; z-index: 2; }
-.topnav { display: flex; gap: 8px; }
-.wordmark { margin: 0; font: 700 28px/.95 var(--serif); letter-spacing: -1.8px; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 7px; background: var(--panel); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none; }
-#mulberriesBtn { gap: 3px; }
+.topbar { grid-row: 1; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid var(--rule); background: var(--bar); position: relative; z-index: 5; }
+.identity { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.sign-mark { display: block; width: 42px; height: 49px; flex: none; }
+.stamp-line { margin: 0; color: #ac4931; font: 600 10px/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.topnav { display: flex; align-items: center; gap: 8px; }
+.model-open #notesBtn { visibility: hidden; }
+.wordmark { margin: 0; white-space: nowrap; font: 700 28px/.95 var(--serif); letter-spacing: -1.8px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid #c7cbbd; border-radius: 7px; background: var(--panel); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .button:hover, .close:hover { background: var(--hover); }
 .button:active { transform: translateY(1px); }
-.intro, .workspace { grid-row: 2; grid-column: 1; position: relative; min-height: 0; min-width: 0; overflow: hidden; }
-.intro { background: var(--paper); }
-.intro > .sign-stage { position: absolute; inset: 0; }
-#viewer, #map { position: absolute; inset: 0; }
-#viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.intro-photo { position: absolute; right: 40px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 1; }
+.workspace { grid-row: 2; grid-column: 1; position: relative; min-height: 0; min-width: 0; overflow: hidden; }
+#viewer, #crest-viewer, #map { position: absolute; inset: 0; }
+.model-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: min(400px, calc(100% - 40px)); margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
 .map-status { z-index: 1000; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 7px; }
-.leaflet-container { background: var(--paper); font-family: var(--sans); }
-.leaflet-tile-pane { filter: saturate(.2); }
-.leaflet-control-attribution { font-size: 10px; }
 dialog { color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 0; width: min(480px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); box-shadow: 0 18px 75px #1f2a3338; }
 dialog::backdrop { background: #1f2a3340; backdrop-filter: blur(6px); }
-.sign-dialog { width: min(800px, calc(100vw - 28px)); }
-.sign-dialog > .close, .photo-dialog > .close { position: absolute; top: 12px; right: 12px; z-index: 1; border: 1px solid var(--rule); background: var(--panel); }
-.sign-dialog > .close:hover, .photo-dialog > .close:hover { background: var(--hover); }
-.sign-dialog > .sign-stage { position: relative; height: min(70dvh, 680px); background: var(--paper); }
+.model-dialog { position: fixed; inset: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; }
+.model-dialog::backdrop { background: #f6f3e92b; backdrop-filter: blur(6px); }
+.model-dialog > .close, .photo-dialog > .close { position: absolute; top: 12px; right: 12px; z-index: 1; border: 1px solid var(--rule); background: var(--panel); }
+.model-dialog > .close { top: var(--close-top, 16px); left: var(--close-left); right: auto; width: var(--close-width, 36px); height: var(--close-height, 36px); border-color: #c7cbbd; }
+.model-dialog > .close:hover, .photo-dialog > .close:hover { background: var(--hover); }
+.model-dialog > .model-stage { position: absolute; inset: 58px 0 16px; background: transparent; }
 .photo-dialog { width: fit-content; max-width: calc(100vw - 28px); }
 .photo-dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 30px); max-height: calc(100dvh - 42px); border-radius: 11px; }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
@@ -53,9 +53,18 @@ dialog::backdrop { background: #1f2a3340; backdrop-filter: blur(6px); }
 .source-list dt { margin-top: 18px; color: var(--muted); font: 600 10px/1.4 var(--mono); letter-spacing: .095em; text-transform: uppercase; }
 .source-list dd { margin: 6px 0 0; }
 .no-script { position: fixed; top: 50%; width: 100%; text-align: center; color: var(--muted); }
-@media (max-width: 600px) {
-  .topbar { flex-direction: column; padding-inline: 10px; gap: 10px; }
-  .wordmark { width: 100%; text-align: center; }
-  .topnav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .intro-photo { left: 0; right: 0; width: max-content; margin-inline: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  .topbar { height: 54px; padding: 0 12px; }
+  .identity { gap: 3px; }
+  .wordmark { font-size: 23px; }
+  .stamp-line { font-size: 8px; }
+  .topnav { gap: 6px; }
+  .brand { gap: 7px; }
+  .sign-mark { width: 31px; height: 36px; }
+  .button { font-size: 11px; padding: 6px 8px; }
+  .button svg { width: 14px; height: 14px; }
+  #signBtn span, #crestBtn span { display: none; }
 }
+@media (max-width: 490px) { .wordmark { font-size: 21px; } .topnav { gap: 3px; } }
+@media (max-width: 380px) { .stamp-line { font-size: 7px; letter-spacing: .095em; } #notesBtn span { display: none; } }
+@media (max-height: 480px) and (orientation: landscape) { .topbar { height: 44px; } .wordmark { font-size: 20px; } .identity { gap: 2px; } .stamp-line { font-size: 8px; line-height: 10px; } }

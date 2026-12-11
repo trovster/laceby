@@ -18,4 +18,8 @@ __pycache__/
 artifacts/
 data/
 shots/
+# Authoring scratch files and research/audit reports are local. The city
+# configuration is a build input; vendor/pocket-city is a required dependency.
+/pocket-city/*
+!/pocket-city/city.json
 
