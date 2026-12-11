@@ -1,4 +1,3 @@
-import './map.css';
 import { boundsOf, intersects, levelFor, MAX_SCALE, MIN_SCALE, mergeChunks, NORTH_YAW, project, TILE_BLEED, TILE_SIZE, tilePixels, tilesForView, unproject } from './tiles.ts';
 import type { Manifest, Point, SceneChunk, Tile, TileResult } from './types.ts';
 import { controls } from './controls.ts';
@@ -28,7 +27,8 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   const compass = element.querySelector<HTMLElement>('.pocket-compass')!;
   const footer = element.querySelector<HTMLElement>('.pocket-bottom')!;
   const distanceMarker = element.querySelector<HTMLElement>('.pocket-distance')!;
-  const phone = matchMedia('(max-width:760px)').matches;
+  const phoneQuery = matchMedia('(max-width:760px)');
+  let phone = phoneQuery.matches;
   const showLabels = { roads: true, places: true };
   if (matchMedia('(pointer:coarse)').matches) element.querySelector<HTMLElement>('.pocket-hint span')!.textContent = 'Drag to move · Pinch to zoom';
   const square = manifest.landmarks.find(l => l.id === 'square')!;
@@ -50,7 +50,8 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   const metrics = { rendered: 0, maxConcurrent: 0, maxBuildingsPerTile: 0, renderTimes: [] as number[] };
   function togglePanel(open: boolean) { panelToggle.setAttribute('aria-expanded', String(open)); panelBody.hidden = !open; redraw(); }
   panelToggle.addEventListener('click', () => togglePanel(Boolean(panelBody.hidden)), { signal });
-  togglePanel(!phone);
+  togglePanel(getComputedStyle(panelBody).display !== 'none');
+  phoneQuery.addEventListener('change', () => { phone = phoneQuery.matches; togglePanel(!phone); }, { signal });
 
   const placeLabels = setupPlaceLabels(labels, manifest.landmarks, signal, redraw);
   const streetLabels = manifest.streets.map(street => {
@@ -79,6 +80,13 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
   for (const landmark of manifest.landmarks.filter(l => l.group === 'estate')) estates.add(new Option(landmark.short, landmark.id));
   estates.addEventListener('change', () => { if (estates.value) focus(estates.value); }, { signal });
   const estateWrap = document.createElement('span'); estateWrap.className = 'pocket-estates-wrap'; estateWrap.append(estates); places.append(estateWrap);
+  function placeFades() {
+    const max = places.scrollWidth - places.clientWidth;
+    places.classList.toggle('more-l', places.scrollLeft > 2);
+    places.classList.toggle('more-r', max > 2 && places.scrollLeft < max - 2);
+  }
+  places.addEventListener('scroll', placeFades, { passive: true, signal });
+  placeFades();
   function clampCenter() {
     const b = manifest.bounds, margin = 100;
     center = [Math.max(b[0] - margin, Math.min(b[2] + margin, center[0])), Math.max(b[1] - margin, Math.min(b[3] + margin, center[1]))];
@@ -307,7 +315,7 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
       event.preventDefault(); if (event.key === 'Home') home(); else zoom(scale * (event.key === '-' || event.key === '_' ? 1 / 1.5 : 1.5));
     }
   }, { signal });
-  const observer = new ResizeObserver(() => { const r = element.getBoundingClientRect(); width = r.width; height = r.height; if (selected === 'overview') overview(); else redraw(); });
+  const observer = new ResizeObserver(() => { const r = element.getBoundingClientRect(); width = r.width; height = r.height; placeFades(); if (selected === 'overview') overview(); else redraw(); });
   observer.observe(element); document.addEventListener('visibilitychange', redraw, { signal });
   const api: VillageMap = {
     setActive(value) { active = value; if (!active) placeLabels.close(); if (active) redraw(); },

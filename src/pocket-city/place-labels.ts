@@ -61,6 +61,11 @@ export function setupPlaceLabels(container: HTMLElement, landmarks: Landmark[], 
     const links = document.createElement('div'); links.className = 'pocket-label-links';
     for (const link of info?.links || []) {
       const a = document.createElement('a'); a.href = link.href; a.textContent = link.label;
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      arrow.setAttribute('aria-hidden', 'true'); arrow.setAttribute('viewBox', '0 0 12 12');
+      arrow.setAttribute('fill', 'none'); arrow.setAttribute('stroke', 'currentColor'); arrow.setAttribute('stroke-width', '1');
+      arrow.setAttribute('stroke-linecap', 'round'); arrow.setAttribute('stroke-linejoin', 'round');
+      arrow.innerHTML = '<path d="M3 9 9 3M4.5 3H9v4.5"/>'; a.append(arrow);
       a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `${link.label} (opens in a new tab)`); links.append(a);
     }
     content.append(links); detail.append(content); element.append(trigger, closeButton, detail); container.append(element);

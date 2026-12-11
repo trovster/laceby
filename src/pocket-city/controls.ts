@@ -15,7 +15,7 @@ export function controls(): string {
   return `<div class="pocket-interaction" aria-hidden="true"></div><div class="pocket-tiles" aria-hidden="true"></div>
     <div class="pocket-labels" aria-label="Places on the map"></div>
     <aside class="pocket-panel" aria-label="Map Options And Seasons">
-      <button type="button" class="pocket-panel-toggle" aria-controls="pocket-panel-body" aria-expanded="true">Map ${icon('<path d="m5 9 7 7 7-7"/>')}</button>
+      <button type="button" class="pocket-panel-toggle" aria-controls="pocket-panel-body">Map ${icon('<path d="m5 9 7 7 7-7"/>')}</button>
       <div id="pocket-panel-body">
         <section class="pocket-seasons" aria-label="Season"><h2>Season</h2><div class="pocket-chips">${seasons}</div></section>
         <section class="pocket-options" aria-labelledby="pocket-options-title"><h2 id="pocket-options-title">Options</h2>
@@ -29,7 +29,7 @@ export function controls(): string {
       <nav class="pocket-places" aria-label="Explore Laceby"><button type="button" data-action="home">Centre</button><button type="button" data-action="overview">Whole Village</button></nav>
     </div>
     <div class="pocket-tools" aria-label="Map view controls">
-      <button type="button" data-action="out" aria-label="Zoom out">−</button><output class="pocket-zoom-value" aria-label="Zoom">100%</output><button type="button" data-action="in" aria-label="Zoom in">+</button>
+      <button type="button" data-action="out" aria-label="Zoom out">${icon('<path d="M5 12h14"/>')}</button><output class="pocket-zoom-value" aria-label="Zoom">100%</output><button type="button" data-action="in" aria-label="Zoom in">${icon('<path d="M12 5v14M5 12h14"/>')}</button>
     </div>
     ${COMPASS}
     <span class="pocket-progress" role="status" hidden>Drawing the neighbourhood…</span>

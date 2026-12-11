@@ -1,4 +1,3 @@
-import './style.css';
 import { mountIcons } from './icons.ts';
 import type { ModelViewer } from './viewer.ts';
 import type { VillageMap } from './map.ts';
