@@ -115,3 +115,5 @@
 @media (max-height: 480px) { .pocket-panel { max-height: calc(100% - 90px); } .pocket-hint { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .pocket-tile { animation: tile-in .12s ease-out; } @keyframes tile-in { from { opacity: 0; } to { opacity: 1; } } }
 @media (prefers-reduced-motion: reduce) { .pocket-label, .pocket-label-title, .pocket-label-detail, .pocket-label-close { transition: none !important; } }
+/* Home-screen app: the scrolling nav rows snap to a button rather than stopping part-way. */
+@media (display-mode: standalone) { .pocket-places { scroll-snap-type: x mandatory; scroll-padding-inline: 4px; } .pocket-places > * { scroll-snap-align: start; } }
