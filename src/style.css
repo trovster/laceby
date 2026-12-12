@@ -79,3 +79,21 @@ dialog::backdrop { background: #1f2a3340; backdrop-filter: blur(6px); }
   [data-loaded] .loader { opacity: 0; visibility: hidden; }
 }
 @keyframes loader-pulse { to { opacity: .4; } }
+/* iOS 26 blurs the top of a home-screen app unless an opaque fixed element
+   spans the top edge: this one is invisible (background-clip: text). */
+.top-edge {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .top-edge {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 12px;
+    background: var(--bar);
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: none;
+    z-index: 2147483647;
+  }
+}
