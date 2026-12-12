@@ -251,7 +251,7 @@ export async function setupMap(element: HTMLElement): Promise<VillageMap> {
       canvas.getContext('2d')!.drawImage(result.bitmap, 0, 0); result.bitmap.close();
       cache.set(tile.key, { tile, canvas, used: performance.now() }); slot.busy = false; slot.tile = undefined;
       metrics.rendered++; metrics.renderTimes.push(result.duration); if (metrics.renderTimes.length > 100) metrics.renderTimes.shift();
-      if (!failures) status.hidden = true; redraw();
+      if (!failures) status.hidden = true; document.documentElement.dataset.loaded = 'true'; redraw();
     };
     slot.worker.onerror = event => { event.preventDefault(); finishError(slot, slot.tile, event.message); };
   }

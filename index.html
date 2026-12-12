@@ -15,6 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Laceby">
     <meta property="og:locale" content="en_GB">
@@ -34,6 +35,7 @@
     <meta name="twitter:image:alt" content="A 3D rendering of the gold Laceby village sign, featuring a church and red cross, beside the Laceby title on a muted grey background.">
   </head>
   <body>
+    <div class="loader" aria-hidden="true"><span class="loader-mark"><img src="/images/sign.svg" width="42" height="49" alt="">Laceby</span></div>
     <header id="topbar" class="topbar">
       <div class="brand"><img class="sign-mark" src="/images/sign.svg" width="42" height="49" alt="" aria-hidden="true"><div class="identity"><h1 class="wordmark">Laceby</h1><p class="stamp-line">North East Lincolnshire</p></div></div>
       <nav class="topnav" aria-label="About Laceby">
@@ -47,25 +49,25 @@
       <div id="map" aria-label="Interactive map of Laceby, Lincolnshire"></div>
       <p id="map-status" class="status map-status" role="status" hidden></p>
     </main>
-    <dialog id="sign" class="model-dialog" aria-label="3D Laceby village sign">
+    <dialog id="sign" tabindex="-1" class="model-dialog" aria-label="3D Laceby village sign">
       <button id="closeSign" class="close" type="button" aria-label="Close 3D sign"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
       <div id="sign-stage" class="model-stage">
         <div id="viewer" aria-label="Interactive 3D village sign"></div>
         <p id="viewer-status" class="status" role="status">Loading sign…</p>
       </div>
     </dialog>
-    <dialog id="crest" class="model-dialog" aria-label="3D Laceby crest">
+    <dialog id="crest" tabindex="-1" class="model-dialog" aria-label="3D Laceby crest">
       <button id="closeCrest" class="close" type="button" aria-label="Close 3D crest"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
       <div class="model-stage">
         <div id="crest-viewer" aria-label="Interactive 3D crest"></div>
         <p id="crest-status" class="status" role="status">Loading crest…</p>
       </div>
     </dialog>
-    <dialog id="photo" class="photo-dialog" aria-label="Original photo of the Laceby village sign">
+    <dialog id="photo" tabindex="-1" class="photo-dialog" aria-label="Original photo of the Laceby village sign">
       <button id="closePhoto" class="close" type="button" aria-label="Close photo"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button>
       <img src="/images/sign.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="The Laceby village sign outdoors, with a painted church above a red cross and the name LACEBY on a scroll below.">
     </dialog>
-    <dialog id="notes" aria-labelledby="notesTitle">
+    <dialog id="notes" tabindex="-1" aria-labelledby="notesTitle">
       <div class="dialog-head"><h2 id="notesTitle">Notes</h2><button id="closeNotes" class="close" type="button" aria-label="Close notes"><svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" fill="none"></svg></button></div>
       <div class="dialog-body">
         <p>An ongoing exploration of Laceby, Lincolnshire, through its streets and objects. A personal project by <a href="https://www.trovster.com">Trevor Morris</a>.</p>

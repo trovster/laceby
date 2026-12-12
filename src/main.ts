@@ -65,6 +65,7 @@ async function enterMap() {
     mapStatus.replaceChildren(document.createTextNode('The map could not be loaded. '), retry);
     mapStatus.hidden = false;
     entering = false;
+    document.documentElement.dataset.loaded = 'true';
   }
 }
 
@@ -91,20 +92,24 @@ async function showCrest() {
 
 function openPhoto() {
   photo.showModal();
+  photo.focus(); // the dialog, not its close button
   updateViewer();
 }
 
 element('notesBtn').addEventListener('click', () => {
   notes.showModal();
+  notes.focus();
   updateViewer();
 });
 element('signBtn').addEventListener('click', () => {
   sign.showModal();
+  sign.focus();
   updateViewer();
   signLoading ??= showSign();
 });
 element('crestBtn').addEventListener('click', () => {
   crest.showModal();
+  crest.focus();
   updateViewer();
   crestLoading ??= showCrest();
 });
@@ -154,3 +159,4 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   delete (window as unknown as { __lacebyModels?: unknown }).__lacebyModels;
 });
 void enterMap();
+if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');

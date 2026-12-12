@@ -81,6 +81,8 @@
     "public/models/crest.glb",
     "public/models/sign.glb",
     "public/og-image.png",
-    "public/robots.txt"
+    "public/robots.txt",
+    "public/site.webmanifest",
+    "public/sw.js"
   ]
 }
