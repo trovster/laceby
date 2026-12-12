@@ -115,3 +115,6 @@
 @media (max-height: 480px) { .pocket-panel { max-height: calc(100% - 90px); } .pocket-hint { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .pocket-tile { animation: tile-in .12s ease-out; } @keyframes tile-in { from { opacity: 0; } to { opacity: 1; } } }
 @media (prefers-reduced-motion: reduce) { .pocket-label, .pocket-label-title, .pocket-label-detail, .pocket-label-close { transition: none !important; } }
+/* Home-screen app: the footer sits in the bottom gutter beside the home indicator (no browser toolbar), like the bikes footer. */
+@media (display-mode: standalone) { .pocket-bottom { bottom: 20px; } .pocket-distance { bottom: 80px; } }
+@media (display-mode: standalone) and (max-width: 760px) { .pocket-compass { bottom: 87px; } .pocket-distance { bottom: 94px; } }
